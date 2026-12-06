@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import Icon from '../components/Icon'
 import { ApplyButton, Initials, PageHero, Photo, SectionHeading } from '../components/ui'
 import { Testimonials } from '../components/blocks'
@@ -10,7 +11,8 @@ const PAGE = 24
 
 export default function Startups() {
   useSeo('Startups', `${portfolio.length} startups incubated at GLBCRI, GL Bajaj Greater Noida.`)
-  const [status, setStatus] = useState('all')
+  const [params] = useSearchParams()
+  const [status, setStatus] = useState(() => (['current', 'alumni'].includes(params.get('status')) ? params.get('status') : 'all'))
   const [q, setQ] = useState('')
   const [limit, setLimit] = useState(PAGE)
 
@@ -30,7 +32,7 @@ export default function Startups() {
         <ApplyButton />
       </PageHero>
 
-      <section className="container-x section">
+      <section id="stories" className="container-x section scroll-mt-20">
         <SectionHeading align="left" eyebrow="Success stories" title="Startups in the spotlight" />
         <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {featured.map((s) => (
@@ -51,7 +53,7 @@ export default function Startups() {
         </div>
       </section>
 
-      <section className="container-x pb-16 sm:pb-24">
+      <section id="portfolio" className="container-x scroll-mt-20 pb-16 sm:pb-24">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <h2 className="text-2xl font-extrabold">All startups</h2>
           <div className="flex flex-wrap items-center gap-2">
@@ -96,8 +98,8 @@ export default function Startups() {
         )}
       </section>
 
-      <section className="container-x pb-16 sm:pb-24">
-        <SectionHeading align="left" eyebrow="Alumni founders" title="GL Bajaj founders, building everywhere" />
+      <section id="student-entrepreneurs" className="container-x scroll-mt-20 pb-16 sm:pb-24">
+        <SectionHeading align="left" eyebrow="Student entrepreneurs" title="GL Bajaj founders, building everywhere" sub={`${alumniFounders.length} alumni who founded or lead companies.`} />
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {alumniFounders.map((a) => (
             <div key={a.name} className="card flex items-center gap-3 p-4">

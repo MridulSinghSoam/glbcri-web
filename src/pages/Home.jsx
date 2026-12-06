@@ -69,7 +69,7 @@ function Hero() {
             Smart India Hackathon 2025 Grand Finale
             <Icon name="arrow" className="h-3.5 w-3.5" />
           </Link>
-          <h1 className="text-[44px] font-extrabold leading-none sm:text-6xl xl:text-[68px]">
+          <h1 className="text-[34px] font-extrabold leading-none min-[400px]:text-[40px] sm:text-6xl xl:text-[68px]">
             Fueling the next generation of{' '}
             <span className="relative whitespace-nowrap text-gold-800">
               entrepreneurs.
@@ -217,13 +217,13 @@ function EventShowcase() {
           {/* thumbnails + controls */}
           {n > 1 && (
             <div className="flex min-w-0 flex-col gap-3">
-              <ul className="flex gap-3 overflow-x-auto pb-1 [scrollbar-width:none] lg:flex-1 lg:flex-col lg:overflow-visible lg:pb-0">
+              <ul className="grid grid-cols-4 gap-2 sm:gap-3 lg:flex lg:flex-1 lg:flex-col">
                 {slides.map((e, k) => {
                   const on = k === i
-                  // phones: a scrolling row of all slides; desktop: a column of 4 that follows the active one
+                  // the 4 thumbnails around the active slide: a row on phones, a column on desktop
                   const inColumn = thumbs.includes(e)
                   return (
-                    <li key={e.slug} className={`w-[150px] shrink-0 lg:w-auto lg:flex-1 ${inColumn ? '' : 'lg:hidden'}`}>
+                    <li key={e.slug} className={`min-w-0 lg:flex-1 ${inColumn ? '' : 'hidden'}`}>
                       <button
                         type="button"
                         onClick={() => setI(k)}
@@ -502,7 +502,7 @@ function Startups() {
 /* 5 · NEWS & EVENTS (tabs) ------------------------------------------------------------- */
 function EventCard({ e }) {
   return (
-    <Link to={`/events/${e.slug}`} className="relative h-[390px] w-[300px] shrink-0 snap-start overflow-hidden rounded-[22px] border-4 border-white/15 bg-[#6e3f22] text-white">
+    <Link to={`/events/${e.slug}`} className="relative h-[390px] w-full overflow-hidden rounded-[22px] border-4 border-white/15 bg-[#6e3f22] text-white">
       {e.image && <Photo src={e.image} alt={e.title} className="absolute inset-0 h-full w-full object-cover" />}
       <span aria-hidden="true" className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(43,26,18,.55) 0%, rgba(43,26,18,0) 30%, rgba(43,26,18,.15) 50%, rgba(43,26,18,.92) 100%)' }} />
       <span className="absolute left-5 top-5 flex items-center gap-2.5 text-[13px] font-medium">
@@ -567,8 +567,8 @@ function News() {
 
         {tab !== 'bydate' ? (
           cards.length ? (
-            <div className="relative flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-2 sm:px-12">
-              {cards.map((e) => <EventCard key={e.slug} e={e} />)}
+            <div className="relative grid gap-5 px-6 sm:grid-cols-2 sm:px-12 lg:grid-cols-3">
+              {cards.slice(0, 6).map((e) => <EventCard key={e.slug} e={e} />)}
             </div>
           ) : (
             <p className="relative px-6 text-center text-[#f1e3d6]">No upcoming events right now. Get alerts below and we'll tell you first.</p>

@@ -52,3 +52,35 @@ export const upPolicy = [
   { name: 'Event participation', amount: '₹50k / ₹1 L', note: 'Reimbursed for national / international events' },
 ]
 export const upPolicyBonus = '50% extra on sustenance and seed capital for startups founded by women, divyangjan, transgender persons or EWS founders, or based in Purvanchal / Bundelkhand.'
+
+// Prayasee cohorts (DST NIDHI PRAYAS grantees) from glbcri.org/Prayasee-2022-23.php and Prayasee-2023-24.php.
+export const prayasees = [
+  {
+    id: 'prayasee-2022-23',
+    year: '2022–23',
+    rows: [
+      ['Shakti Wearables', 'Srishti Sharma', 'PR004'],
+      ['Blendmest Technologies Pvt Ltd', 'Shivam Rajput', 'PR006'],
+      ['Automated Solar Panel Cleaning Robot', 'Naveen Kumar', 'PR001'],
+      ['Ezinore Pvt Ltd', 'Nirmal Kumar Yadav', 'PR002'],
+      ['Ayurveda based Stress Management Device', 'Rajni Khanna', 'PR003'],
+      ['A Comprehensive Automatic Monitoring', 'Devendra Singh', 'PR005'],
+      ['Chalbo India', 'Amit Patel', 'PR007'],
+      ['Dentishield Pro', 'Malvika Upadhya', 'PR008'],
+    ].map(([project, founder, n]) => ({ project, founder, id: `2022PC55/2022-2023/${n}` })),
+  },
+  {
+    id: 'prayasee-2023-24',
+    year: '2023–24',
+    rows: [
+      ['Ehydra', 'Harsh Ramesh Mourya', 'PR001'],
+      ['Eulerian Bots Pvt Ltd', 'Praveen Kumar Pandey', 'PR002'],
+      ['Adflix', 'Anannya Sharma', 'PR003'],
+      ['Exo-Arm', 'Jhilmil Agarwal', 'PR004'],
+      ['Windolar', 'Himanshu Rajput', 'PR005'],
+      ['Micro Retail Smart Cart', 'Ayush Mishra', 'PR006'],
+      ['Flowguard', 'Sandhya Srivastava', 'PR007'],
+      ['GAIA SPACE Private Limited', 'Sachin Srivastava', 'PR008'],
+    ].map(([project, founder, n]) => ({ project, founder, id: `2022PC55/2024-2025/${n}` })),
+  },
+]

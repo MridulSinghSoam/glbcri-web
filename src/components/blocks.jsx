@@ -5,6 +5,7 @@ import { Initials, Photo } from './ui'
 import { dateParts, formatDate, isToday, toDate } from '../lib/events'
 import { fetchInstagramPosts } from '../lib/instagram'
 import { site } from '../data/site'
+import { subscribe } from '../lib/api'
 
 /* ---------------- Countdown ---------------- */
 export function Countdown({ date, time = '09:30' }) {
@@ -292,3 +293,44 @@ export function Steps({ steps }) {
 }
 
 export { formatDate }
+
+// Email sign-up used across the site. Shows a sending state, a success message,
+// and an error message (with the email address) if nothing could be delivered.
+export function SubscribeForm({ list = 'events', id, label, button = 'Subscribe', success, buttonClass = 'btn-primary', className = '' }) {
+  const [email, setEmail] = useState('')
+  const [state, setState] = useState('idle') // idle | sending | done | error
+  const submit = async (e) => {
+    e.preventDefault()
+    if (!email) return
+    setState('sending')
+    try {
+      await subscribe(email, list)
+      setState('done')
+    } catch {
+      setState('error')
+    }
+  }
+  if (state === 'done') {
+    return (
+      <p role="status" className="flex items-center gap-2 text-sm font-semibold text-gold-800">
+        <Icon name="checkCircle" className="h-5 w-5 shrink-0 text-gold-600" /> {success}
+      </p>
+    )
+  }
+  return (
+    <form onSubmit={submit} className={`w-full max-w-md ${className}`}>
+      {label && <label htmlFor={id} className="mb-2 block text-sm font-semibold">{label}</label>}
+      {!label && <label htmlFor={id} className="sr-only">Email</label>}
+      <div className="flex flex-col gap-2 min-[400px]:flex-row">
+        <input id={id} type="email" required value={email} onChange={(e) => { setEmail(e.target.value); if (state === 'error') setState('idle') }} placeholder="you@startup.com" className="input min-w-0 flex-1 rounded-full py-2.5" />
+        <button className={`${buttonClass} shrink-0 px-5 py-2.5`} disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : button}</button>
+      </div>
+      {state === 'error' && (
+        <p role="alert" className="mt-2 text-sm text-red-600">
+          That didn’t go through. Please try again, or email <a href={`mailto:${site.email}`} className="font-semibold underline">{site.email}</a>.
+        </p>
+      )}
+    </form>
+  )
+}
+

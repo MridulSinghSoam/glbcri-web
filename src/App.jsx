@@ -1,5 +1,6 @@
 import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
+import { useSeo } from './lib/useSeo'
 import Home from './pages/Home'
 import Programs from './pages/Programs'
 import Funding from './pages/Funding'
@@ -12,6 +13,7 @@ import Apply from './pages/Apply'
 import { AboutIic, Achievements, Ambassadors, Directors, ECell, Members, Mous, SubmitIicReport, VisionMission, Yukti } from './pages/Institute'
 
 function NotFound() {
+  useSeo('Page not found', 'This page has moved or doesn’t exist. Find programs, funding, startups and events at GLBCRI.')
   return (
     <section className="container-x section text-center">
       <p className="text-7xl font-extrabold text-gold-300">404</p>
@@ -73,6 +75,11 @@ export default function App() {
           <Route path="udyami-cell-events.php" element={<Navigate to="/e-cell#udyami" replace />} />
           <Route path="About-us.php" element={<Navigate to="/about" replace />} />
           <Route path="Contact-Us.php" element={<Navigate to="/contact" replace />} />
+          <Route path="Focus-Sector.php" element={<Navigate to="/programs#focus-sectors" replace />} />
+          <Route path="Incubation-Policies.php" element={<Navigate to="/programs#policies" replace />} />
+          <Route path="Prayasee-2022-23.php" element={<Navigate to="/funding#prayasee-2022-23" replace />} />
+          <Route path="Prayasee-2023-24.php" element={<Navigate to="/funding#prayasee-2023-24" replace />} />
+          <Route path="Students-Entrepreneurs.php" element={<Navigate to="/startups#student-entrepreneurs" replace />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

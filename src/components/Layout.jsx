@@ -4,7 +4,7 @@ import Icon from './Icon'
 import { Logo, Photo } from './ui'
 import { site } from '../data/site'
 import { getNextEvent, formatDate, isToday } from '../lib/events'
-import { subscribe } from '../lib/api'
+import { SubscribeForm } from './blocks'
 import { news } from '../lib/cms'
 import { usePageTracking } from '../lib/track'
 
@@ -121,14 +121,6 @@ function Navbar() {
 }
 
 function PreFooterCTA() {
-  const [email, setEmail] = useState('')
-  const [done, setDone] = useState(false)
-  const submit = async (e) => {
-    e.preventDefault()
-    if (!email) return
-    await subscribe(email, 'events').catch(() => {})
-    setDone(true)
-  }
   return (
     <section className="bg-[#f6eee4]">
       <div className="container-x pb-14 pt-16 sm:pt-20">
@@ -157,15 +149,7 @@ function PreFooterCTA() {
           </Link>
         </div>
         <div className="mt-10 flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
-          {done ? (
-            <p className="text-sm font-semibold text-gold-800">Subscribed. We'll email you before the next event or funding call.</p>
-          ) : (
-            <form onSubmit={submit} className="flex flex-wrap items-center gap-2.5">
-              <label htmlFor="news-email" className="text-sm font-semibold">Get event alerts and funding calls</label>
-              <input id="news-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@startup.com" className="input w-64 rounded-full py-2.5" />
-              <button className="btn-dark px-5 py-2.5">Subscribe</button>
-            </form>
-          )}
+          <SubscribeForm list="events" id="news-email" label="Get event alerts and funding calls" button="Subscribe" buttonClass="btn-dark" success="Subscribed. We’ll email you before the next event or funding call." />
           <Link to="/events/newsletters" className="text-sm font-semibold text-gold-700 hover:underline">Read past issues →</Link>
           <span className="text-sm text-ink-soft">
             Questions first?{' '}
@@ -177,12 +161,11 @@ function PreFooterCTA() {
   )
 }
 
-// Every page from the old glbcri.org menu stays reachable. Pages not rebuilt yet link to the old site.
-const OLD = 'https://glbcri.org/'
+// Every page from the old glbcri.org menu is rebuilt on this site.
 const footerCols = [
-  { title: 'For founders', links: [['Apply for incubation', '/apply'], ['Programs', '/programs'], ['Incubation support', '/programs'], ['Incubation facilities', '/funding#facilities'], ['Incubation policies', OLD + 'Incubation-Policies.php'], ['Focus sectors', OLD + 'Focus-Sector.php'], ['FAQ', '/programs#faq']] },
-  { title: 'Funding', links: [['DST NIDHI PRAYAS', '/funding#prayas'], ['Prayasee 2022–23', OLD + 'Prayasee-2022-23.php'], ['Prayasee 2023–24', OLD + 'Prayasee-2023-24.php'], ['Start in UP', '/funding#up-policy'], ['MSME Idea Hackathon', '/events/msme-idea-hackathon-6']] },
-  { title: 'Startups', links: [['Our incubatees', '/startups'], ['Graduated startups', '/startups'], ['Student entrepreneurs', OLD + 'Students-Entrepreneurs.php'], ['Success stories', '/startups']], extra: { title: 'Media', links: [['Events', '/events'], ['Gallery', '/events/gallery'], ['Newsletters', '/events/newsletters'], ['In the press', '/events/press']] } },
+  { title: 'For founders', links: [['Apply for incubation', '/apply'], ['Programs', '/programs'], ['Incubation support', '/programs#support'], ['Incubation facilities', '/funding#facilities'], ['Incubation policies', '/programs#policies'], ['Focus sectors', '/programs#focus-sectors'], ['FAQ', '/programs#faq']] },
+  { title: 'Funding', links: [['DST NIDHI PRAYAS', '/funding#prayas'], ['Prayasee 2022–23', '/funding#prayasee-2022-23'], ['Prayasee 2023–24', '/funding#prayasee-2023-24'], ['Start in UP', '/funding#up-policy'], ['MSME Idea Hackathon', '/events/msme-idea-hackathon-6']] },
+  { title: 'Startups', links: [['Our incubatees', '/startups#portfolio'], ['Graduated startups', '/startups?status=alumni#portfolio'], ['Student entrepreneurs', '/startups#student-entrepreneurs'], ['Success stories', '/startups#stories']], extra: { title: 'Media', links: [['Events', '/events'], ['Gallery', '/events/gallery'], ['Newsletters', '/events/newsletters'], ['In the press', '/events/press']] } },
   { title: 'About', links: [['About GLBCRI', '/about'], ['Vision, mission & policies', '/about/vision-mission'], ['Directors', '/about/directors'], ['Our team', '/about#team'], ['Our mentors', '/programs#mentors'], ['Labs (State of Art)', '/funding#facilities'], ['Academia MoUs', '/about/mous'], ['Contact', '/contact']] },
   { title: 'IIC & E-Cell', links: [['About IIC 8.0', '/iic'], ['IIC achievements', '/iic/achievements'], ['Faculty & student members', '/iic/members'], ['Innovation Ambassadors', '/iic/innovation-ambassadors'], ['Yukti', '/iic/yukti'], ['Submit IIC report', '/iic/submit-report'], ['E-Cell & Udyami Cell', '/e-cell'], ['GLBITM home', 'https://www.glbitm.org/']] },
 ]
@@ -241,7 +224,6 @@ function Footer() {
         </div>
         <div className="mt-12 flex flex-col justify-between gap-2 border-t border-[#4a3329] pt-5 text-xs text-[#c9b6a8] sm:flex-row">
           <p>© {new Date().getFullYear()} {site.fullName} · MSME-recognised Business Incubator · DST NIDHI PRAYAS Centre</p>
-          <p>Terms of use · Privacy policy</p>
         </div>
       </div>
       <div aria-hidden="true" className="select-none whitespace-nowrap pt-8 text-center font-display text-[22vw] font-extrabold leading-[0.78] tracking-[-0.06em] text-gold-800 xl:text-[300px]">

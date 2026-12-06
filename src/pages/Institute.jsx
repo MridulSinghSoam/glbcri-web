@@ -33,7 +33,7 @@ const iicTabs = [
 export function SubNav({ tabs, label }) {
   return (
     <nav aria-label={label} className="border-b border-ink/5 bg-cream">
-      <div className="container-x flex gap-1 overflow-x-auto py-3 [scrollbar-width:none]">
+      <div className="container-x flex flex-wrap gap-1 py-3">
         {tabs.map(([to, text]) => (
           <NavLink
             key={to}
@@ -126,9 +126,21 @@ function ListCard({ icon, title, items }) {
 
 function Table({ head, rows, caption }) {
   return (
-    <div className="card overflow-hidden">
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[560px] text-left text-sm">
+    <>
+      <ul className="card divide-y divide-ink/5 overflow-hidden sm:hidden" aria-label={caption}>
+        {rows.map((r, i) => (
+          <li key={i} className="flex gap-3 p-4 text-sm">
+            <span className="w-6 shrink-0 text-ink-mute">{r[0]}</span>
+            <span className="min-w-0">
+              <span className="block font-semibold text-ink">{r[1]}</span>
+              <span className="block text-ink-soft">{r.slice(2).join(' · ')}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    <div className="card hidden overflow-hidden sm:block">
+      <div>
+        <table className="w-full text-left text-sm">
           {caption && <caption className="sr-only">{caption}</caption>}
           <thead className="bg-gold-950 text-xs uppercase tracking-wide text-gold-100">
             <tr>{head.map((h) => <th key={h} scope="col" className="px-5 py-3.5 font-semibold">{h}</th>)}</tr>
@@ -143,6 +155,7 @@ function Table({ head, rows, caption }) {
         </table>
       </div>
     </div>
+    </>
   )
 }
 

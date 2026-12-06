@@ -58,7 +58,7 @@ export default function Contact() {
               <div className="sm:col-span-2">
                 <Field label="Message" required><textarea className="input min-h-[140px]" required value={form.message} onChange={set('message')} placeholder="Tell us how we can help…" /></Field>
               </div>
-              {state === 'error' && <p className="text-sm text-red-600 sm:col-span-2">Something went wrong. Please email us at {site.email}.</p>}
+              {state === 'error' && <p role="alert" className="text-sm text-red-600 sm:col-span-2">Something went wrong. Please try again, or email us at <a href={`mailto:${site.email}`} className="font-semibold underline">{site.email}</a>.</p>}
               <button className="btn-primary sm:col-span-2" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Send message'}</button>
             </form>
           )}

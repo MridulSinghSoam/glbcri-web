@@ -42,13 +42,6 @@ export const site = {
     facebook: 'https://www.facebook.com/glbcri',
   },
 
-  ecosystemLinks: [
-    { label: 'Institution’s Innovation Council (IIC)', href: '/iic' },
-    { label: 'E-Cell', href: '/e-cell' },
-    { label: 'IPR Cell', href: 'https://www.glbitm.org' },
-    { label: 'Start in UP', href: 'https://startinup.up.gov.in' },
-    { label: 'GLBITM Home', href: 'https://www.glbitm.org' },
-  ],
 }
 
 // Headline numbers. The startup count comes from the official portfolio list

@@ -322,7 +322,7 @@ function ApplyNative() {
                 <input type="checkbox" className="mt-0.5 h-4 w-4 accent-gold-600" checked={data.consent} onChange={(e) => set('consent', e.target.checked)} />
                 <span>GLBCRI may contact me about my application. <span className="text-gold-600">*</span></span>
               </label>
-              {status === 'error' && <p className="text-sm text-red-600">Something went wrong sending your application. Please try again, or email {site.email}.</p>}
+              {status === 'error' && <p className="text-sm text-red-600">Something went wrong sending your application. Please try again, or email <a href={`mailto:${site.email}`} className="font-semibold underline">{site.email}</a>.</p>}
             </div>
           )}
 
