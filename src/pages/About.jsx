@@ -1,6 +1,7 @@
 import Icon from '../components/Icon'
 import { ApplyButton, Initials, PageHero, Photo, SectionHeading } from '../components/ui'
 import { MentorGrid } from '../components/blocks'
+import { AboutTabs } from './Institute'
 import { recognitions, site } from '../data/site'
 import { team } from '../data/team'
 import { mentors } from '../data/programs'
@@ -15,6 +16,7 @@ export default function About() {
       <PageHero eyebrow="About GLBCRI" title={site.tagline} sub="GLBCRI is set up by GL Bajaj Institute of Technology and Management to turn ideas from students, faculty and outside founders into companies — through mentorship, labs, funding routes and a network of industry partners.">
         <ApplyButton />
       </PageHero>
+      <AboutTabs />
 
       <section className="container-x section grid gap-6 md:grid-cols-2">
         <div className="card p-8">

@@ -11,8 +11,15 @@
 import { SUPABASE_URL, cmsEnabled, headers } from './cms'
 import { track } from './track'
 
+import { site } from '../data/site'
+
 const ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT
-const CONTACT_ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT || ENDPOINT
+// Messages are emailed to the address shown on the Contact page. With no endpoint
+// configured we use FormSubmit's free AJAX API (no account or key needed). The very
+// first message sends an activation email to that inbox; click "Activate form" once
+// and every message after that is delivered.
+const MAIL_ENDPOINT = `https://formsubmit.co/ajax/${site.email}`
+const CONTACT_ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT || ENDPOINT || MAIL_ENDPOINT
 
 function makeRef() {
   const n = Math.floor(1000 + Math.random() * 9000)
@@ -30,13 +37,34 @@ function keepLocally(key, record) {
 }
 
 async function post(url, payload) {
+  const isFormSubmit = url.includes('formsubmit.co')
+  const body = isFormSubmit
+    ? { _captcha: 'false', _template: 'table', _replyto: payload.email, ...payload }
+    : payload
   const res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify(payload),
+    body: JSON.stringify(body),
   })
   if (!res.ok) throw new Error(`Submission failed (${res.status})`)
+  if (isFormSubmit) {
+    // FormSubmit answers 200 with { success: "false", message } when something is off.
+    const json = await res.json().catch(() => ({}))
+    if (String(json.success) === 'false' && !/activat/i.test(json.message || '')) throw new Error(json.message || 'Submission failed')
+  }
   return res
+}
+
+// Runs every delivery route; succeeds if at least one of them worked, so a problem
+// with one (e.g. the admin-panel inbox) no longer makes the whole form show an error.
+async function deliver(tasks) {
+  const results = await Promise.allSettled(tasks.filter(Boolean).map((t) => t()))
+  const ok = results.some((r) => r.status === 'fulfilled' && r.value !== false)
+  if (!ok) {
+    const err = results.find((r) => r.status === 'rejected')
+    throw err ? err.reason : new Error('No delivery route available')
+  }
+  results.filter((r) => r.status === 'rejected').forEach((r) => console.warn('[forms] one delivery route failed:', r.reason))
 }
 
 // V2: every form also lands in the admin panel's Inbox (Supabase `submissions` table).
@@ -73,26 +101,36 @@ export async function submitApplication(data) {
 }
 
 export async function submitContact(data) {
-  const record = { ...data, kind: 'contact', submittedAt: new Date().toISOString() }
-  const sent = await toInbox('contact', {
-    name: [data.firstName, data.lastName].filter(Boolean).join(' '), email: data.email, phone: data.phone, company: data.company, interest: data.interest, message: data.message,
-  })
-  if (CONTACT_ENDPOINT) {
-    await post(CONTACT_ENDPOINT, { _subject: `Website message from ${data.firstName} ${data.lastName}`, ...record })
-  } else if (!sent) {
-    await new Promise((r) => setTimeout(r, 600))
-    keepLocally('glbcri:messages', record)
-  }
+  const name = [data.firstName, data.lastName].filter(Boolean).join(' ')
+  const record = { name, email: data.email, phone: data.phone, company: data.company, interest: data.interest, message: data.message, submittedAt: new Date().toISOString() }
+  await deliver([
+    () => toInbox('contact', record),
+    () => post(CONTACT_ENDPOINT, { _subject: `Website message from ${name} — ${data.interest}`, ...record }),
+  ])
   return { ok: true }
 }
 
 export async function subscribe(email, list = 'events') {
-  const record = { email, list, kind: 'subscribe', submittedAt: new Date().toISOString() }
-  const sent = await toInbox('subscribe', { email, source: list })
+  const record = { email, list, submittedAt: new Date().toISOString() }
   track('subscribe')
-  if (CONTACT_ENDPOINT) await post(CONTACT_ENDPOINT, { _subject: `New ${list} subscriber`, ...record })
-  else if (!sent) keepLocally('glbcri:subscribers', record)
+  await deliver([
+    () => toInbox('subscribe', { email, source: list }),
+    () => post(CONTACT_ENDPOINT, { _subject: `New ${list} subscriber`, ...record }),
+  ]).catch((e) => {
+    keepLocally('glbcri:subscribers', record)
+    throw e
+  })
   return { ok: true }
+}
+
+export async function submitIicReport(data) {
+  const ref = `IIC-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`
+  const record = { ref, ...data, submittedAt: new Date().toISOString() }
+  await deliver([
+    () => toInbox('iic-report', { name: data.coordinator, email: data.email, phone: data.phone, message: `${data.department} · ${data.title} (${data.date})`, ...record }),
+    () => post(CONTACT_ENDPOINT, { _subject: `IIC report ${ref} — ${data.department}: ${data.title}`, ...record }),
+  ])
+  return { ref }
 }
 
 export const isDemoMode = !ENDPOINT && !cmsEnabled

@@ -43,8 +43,8 @@ export const site = {
   },
 
   ecosystemLinks: [
-    { label: 'Institution’s Innovation Council (IIC)', href: 'https://www.glbitm.org' },
-    { label: 'E-Cell', href: 'https://www.glbitm.org' },
+    { label: 'Institution’s Innovation Council (IIC)', href: '/iic' },
+    { label: 'E-Cell', href: '/e-cell' },
     { label: 'IPR Cell', href: 'https://www.glbitm.org' },
     { label: 'Start in UP', href: 'https://startinup.up.gov.in' },
     { label: 'GLBITM Home', href: 'https://www.glbitm.org' },

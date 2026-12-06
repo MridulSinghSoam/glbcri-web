@@ -1,4 +1,4 @@
-import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import Home from './pages/Home'
 import Programs from './pages/Programs'
@@ -9,6 +9,7 @@ import { Gallery, Newsletters, Press } from './pages/Media'
 import About from './pages/About'
 import Contact from './pages/Contact'
 import Apply from './pages/Apply'
+import { AboutIic, Achievements, Ambassadors, Directors, ECell, Members, Mous, SubmitIicReport, VisionMission, Yukti } from './pages/Institute'
 
 function NotFound() {
   return (
@@ -39,6 +40,16 @@ export default function App() {
           <Route path="events/press" element={<Press />} />
           <Route path="events/:slug" element={<EventDetail />} />
           <Route path="about" element={<About />} />
+          <Route path="about/vision-mission" element={<VisionMission />} />
+          <Route path="about/directors" element={<Directors />} />
+          <Route path="about/mous" element={<Mous />} />
+          <Route path="iic" element={<AboutIic />} />
+          <Route path="iic/achievements" element={<Achievements />} />
+          <Route path="iic/members" element={<Members />} />
+          <Route path="iic/innovation-ambassadors" element={<Ambassadors />} />
+          <Route path="iic/yukti" element={<Yukti />} />
+          <Route path="iic/submit-report" element={<SubmitIicReport />} />
+          <Route path="e-cell" element={<ECell />} />
           <Route path="contact" element={<Contact />} />
           <Route path="apply" element={<Apply />} />
           {/* Old site URLs → new pages */}
@@ -47,6 +58,21 @@ export default function App() {
           <Route path="Organized-Programs.php" element={<Gallery />} />
           <Route path="Newsletters.php" element={<Newsletters />} />
           <Route path="Media.php" element={<Press />} />
+          <Route path="vision-mission.php" element={<Navigate to="/about/vision-mission" replace />} />
+          <Route path="Directors.php" element={<Navigate to="/about/directors" replace />} />
+          <Route path="Mou.php" element={<Navigate to="/about/mous" replace />} />
+          <Route path="About-IIC.php" element={<Navigate to="/iic" replace />} />
+          <Route path="Achievements.php" element={<Navigate to="/iic/achievements" replace />} />
+          <Route path="Faculty-Members.php" element={<Navigate to="/iic/members" replace />} />
+          <Route path="Student-Members.php" element={<Navigate to="/iic/members#students" replace />} />
+          <Route path="Innovation-Ambassadors.php" element={<Navigate to="/iic/innovation-ambassadors" replace />} />
+          <Route path="Yukti.php" element={<Navigate to="/iic/yukti" replace />} />
+          <Route path="Submit-IIC-Report.php" element={<Navigate to="/iic/submit-report" replace />} />
+          <Route path="E-cell.php" element={<Navigate to="/e-cell" replace />} />
+          <Route path="Udyami-Cell.php" element={<Navigate to="/e-cell#udyami" replace />} />
+          <Route path="udyami-cell-events.php" element={<Navigate to="/e-cell#udyami" replace />} />
+          <Route path="About-us.php" element={<Navigate to="/about" replace />} />
+          <Route path="Contact-Us.php" element={<Navigate to="/contact" replace />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
