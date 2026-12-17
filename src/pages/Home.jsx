@@ -544,16 +544,18 @@ function Startups() {
           ))}
         </div>
 
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2">
           {testimonials.map((t, i) => (
-            <figure key={t.name} className={`flex flex-col justify-between gap-6 rounded-3xl p-8 ${i === 0 ? 'bg-gold-800 text-white' : 'border border-[#eee5dc] bg-white'}`}>
-              <Icon name="quote" className={`h-[34px] w-[34px] ${i === 0 ? 'text-gold-300' : 'text-gold-500'}`} strokeWidth={2.2} />
-              <blockquote className="text-lg leading-relaxed">{t.quote}</blockquote>
-              <figcaption className="flex items-center gap-3">
-                <Initials name={t.name} className={`h-11 w-11 text-sm ${i === 0 ? '!bg-none !bg-gold-300 !text-gold-800' : '!bg-none !bg-gold-800 !text-gold-300'}`} />
-                <span className="flex flex-col">
-                  <strong className="text-[15px]">{t.name}</strong>
-                  <span className={`text-[13px] ${i === 0 ? 'text-[#f1e3d6]' : 'text-ink-soft'}`}>{t.role}</span>
+            <figure key={t.name} className={`flex flex-col justify-between gap-3 rounded-2xl p-5 ${i === 0 ? 'bg-gold-800 text-white' : 'border border-[#eee5dc] bg-white'}`}>
+              <blockquote className="flex gap-2.5 text-[14px] leading-relaxed">
+                <Icon name="quote" className={`h-5 w-5 shrink-0 ${i === 0 ? 'text-gold-300' : 'text-gold-500'}`} strokeWidth={2.2} />
+                <span>{t.quote}</span>
+              </blockquote>
+              <figcaption className="flex items-center gap-2.5 pl-[30px]">
+                <Initials name={t.name} className={`h-8 w-8 text-[11px] ${i === 0 ? '!bg-none !bg-gold-300 !text-gold-800' : '!bg-none !bg-gold-800 !text-gold-300'}`} />
+                <span className="flex flex-col leading-tight">
+                  <strong className="text-[13px]">{t.name}</strong>
+                  <span className={`text-[12px] ${i === 0 ? 'text-[#f1e3d6]' : 'text-ink-soft'}`}>{t.role}</span>
                 </span>
               </figcaption>
             </figure>
