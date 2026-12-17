@@ -723,13 +723,13 @@ function Team() {
 
         <div className="flex flex-col gap-6">
           <h3 className="text-center text-xs font-bold uppercase tracking-[0.14em] text-gold-700">Leadership</h3>
-          <div className="mx-auto grid w-full max-w-[760px] gap-6 sm:grid-cols-2 sm:gap-8">
+          <div className="mx-auto grid w-full max-w-[620px] grid-cols-2 gap-4 sm:gap-8">
             {leadership.map((m, i) => (
               <figure key={m.name} className={`rounded-md bg-white p-3 pb-5 shadow-[0_2px_4px_rgba(81,53,41,.08),0_24px_40px_-24px_rgba(81,53,41,.4)] ${i % 2 ? 'sm:rotate-[1.5deg]' : 'sm:-rotate-[1.5deg]'}`}>
                 <Photo src={m.photo} alt={m.name} className="aspect-[4/5] w-full rounded-[3px] object-cover object-top" fallback={<div className="grid aspect-[4/5] place-items-center bg-gold-100"><Initials name={m.name} /></div>} />
                 <figcaption className="flex flex-col gap-1 px-1 pt-4">
-                  <strong className="font-display text-xl font-extrabold leading-snug">{displayName(m.name)}</strong>
-                  <span className="text-sm leading-snug text-ink-soft">{m.role}</span>
+                  <strong className="font-display text-base font-extrabold leading-snug sm:text-xl">{displayName(m.name)}</strong>
+                  <span className="text-xs leading-snug text-ink-soft sm:text-sm">{m.role}</span>
                 </figcaption>
               </figure>
             ))}
