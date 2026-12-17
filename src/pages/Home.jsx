@@ -721,47 +721,52 @@ function Team() {
           <p className="max-w-[560px] text-[17px] leading-relaxed text-ink-soft">A small team that reads every application and answers every founder personally.</p>
         </div>
 
-        <div className="flex flex-col gap-6">
-          <h3 className="text-center text-xs font-bold uppercase tracking-[0.14em] text-gold-700">Leadership</h3>
-          <div className="mx-auto grid w-full max-w-[620px] grid-cols-2 gap-4 sm:gap-8">
-            {leadership.map((m, i) => (
-              <figure key={m.name} className={`rounded-md bg-white p-3 pb-5 shadow-[0_2px_4px_rgba(81,53,41,.08),0_24px_40px_-24px_rgba(81,53,41,.4)] ${i % 2 ? 'sm:rotate-[1.5deg]' : 'sm:-rotate-[1.5deg]'}`}>
-                <Photo src={m.photo} alt={m.name} className="aspect-[4/5] w-full rounded-[3px] object-cover object-top" fallback={<div className="grid aspect-[4/5] place-items-center bg-gold-100"><Initials name={m.name} /></div>} />
-                <figcaption className="flex flex-col gap-1 px-1 pt-4">
-                  <strong className="font-display text-base font-extrabold leading-snug sm:text-xl">{displayName(m.name)}</strong>
-                  <span className="text-xs leading-snug text-ink-soft sm:text-sm">{m.role}</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-6">
-          <div className="flex flex-col items-center gap-1.5 text-center">
-            <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-gold-700">Core team</h3>
-            <p className="text-sm text-ink-soft">Write to the person who handles your question.</p>
-          </div>
-          <div className="grid grid-cols-2 gap-x-5 gap-y-8 px-1 sm:gap-x-7 lg:grid-cols-4 lg:px-2">
-            {team.map((m, i) => (
-              <div key={m.name} className="flex flex-col gap-3">
-                <figure className={`rounded-md bg-white p-3 pb-[18px] shadow-[0_2px_4px_rgba(81,53,41,.08),0_24px_40px_-24px_rgba(81,53,41,.4)] ${TILT[i % TILT.length]}`}>
+        {/* Whole team in one row on desktop: leadership (2) | core team (4). Phones: two per row. */}
+        <div className="grid gap-10 lg:grid-cols-[2fr_auto_4fr] lg:gap-6">
+          <div className="flex flex-col gap-4">
+            <h3 className="text-center text-xs font-bold uppercase tracking-[0.14em] text-gold-700 lg:text-left">Leadership</h3>
+            <div className="grid grid-cols-2 gap-4">
+              {leadership.map((m, i) => (
+                <figure key={m.name} className={`rounded-md bg-white p-2 pb-3 shadow-[0_2px_4px_rgba(81,53,41,.08),0_24px_40px_-24px_rgba(81,53,41,.4)] ${TILT[i % TILT.length]}`}>
                   <Photo src={m.photo} alt={m.name} className="aspect-[4/5] w-full rounded-[3px] object-cover object-top" fallback={<div className="grid aspect-[4/5] place-items-center bg-gold-100"><Initials name={m.name} /></div>} />
-                  <figcaption className="flex flex-col gap-0.5 pt-3.5">
-                    <strong className="text-[15px] leading-snug">{displayName(m.name)}</strong>
-                    <span className="text-[13px] text-ink-soft">{m.role}</span>
+                  <figcaption className="flex flex-col gap-0.5 px-0.5 pt-2.5">
+                    <strong className="text-[14px] leading-snug">{displayName(m.name)}</strong>
+                    <span className="text-[12px] leading-snug text-ink-soft">{m.role}</span>
                   </figcaption>
                 </figure>
-                {m.handles && (
-                  <Link to={`/contact?topic=${encodeURIComponent(m.topic)}`} className="group flex min-h-[44px] items-center justify-between gap-2 rounded-full bg-gold-800 py-2 pl-4 pr-2 text-left text-white transition hover:bg-gold-900">
-                    <span className="flex min-w-0 flex-col leading-tight">
-                      <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-gold-300">Ask about</span>
-                      <span className="text-[12px] font-bold leading-tight sm:text-[13px]">{m.handles}</span>
-                    </span>
-                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gold-300 text-gold-900 transition group-hover:translate-x-0.5"><Icon name="arrow" className="h-3.5 w-3.5" /></span>
-                  </Link>
-                )}
-              </div>
-            ))}
+              ))}
+            </div>
+          </div>
+
+          <div aria-hidden="true" className="hidden w-px self-stretch bg-[#eadfd3] lg:block" />
+
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-col items-center gap-0.5 text-center lg:flex-row lg:items-baseline lg:justify-between lg:text-left">
+              <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-gold-700">Core team</h3>
+              <p className="text-[13px] text-ink-soft">Write to the person who handles your question.</p>
+            </div>
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+              {team.map((m, i) => (
+                <div key={m.name} className="flex flex-col gap-2.5">
+                  <figure className={`rounded-md bg-white p-2 pb-3 shadow-[0_2px_4px_rgba(81,53,41,.08),0_24px_40px_-24px_rgba(81,53,41,.4)] ${TILT[(i + 2) % TILT.length]}`}>
+                    <Photo src={m.photo} alt={m.name} className="aspect-[4/5] w-full rounded-[3px] object-cover object-top" fallback={<div className="grid aspect-[4/5] place-items-center bg-gold-100"><Initials name={m.name} /></div>} />
+                    <figcaption className="flex flex-col gap-0.5 px-0.5 pt-2.5">
+                      <strong className="text-[14px] leading-snug">{displayName(m.name)}</strong>
+                      <span className="text-[12px] leading-snug text-ink-soft">{m.role}</span>
+                    </figcaption>
+                  </figure>
+                  {m.handles && (
+                    <Link to={`/contact?topic=${encodeURIComponent(m.topic)}`} className="group flex min-h-[44px] items-center justify-between gap-1.5 rounded-full bg-gold-800 py-1.5 pl-3.5 pr-1.5 text-left text-white transition hover:bg-gold-900">
+                      <span className="flex min-w-0 flex-col leading-tight">
+                        <span className="text-[9px] font-semibold uppercase tracking-[0.08em] text-gold-300">Ask about</span>
+                        <span className="truncate text-[12px] font-bold leading-tight">{m.handles}</span>
+                      </span>
+                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gold-300 text-gold-900 transition group-hover:translate-x-0.5"><Icon name="arrow" className="h-3.5 w-3.5" /></span>
+                    </Link>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
