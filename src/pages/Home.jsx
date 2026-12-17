@@ -704,7 +704,6 @@ const TILT = ['-rotate-3', 'rotate-2 sm:mt-6', '-rotate-[1.5deg]', 'rotate-3 sm:
 const displayName = (n) => n.replace(/^(Mr\.|Ms\.|Mrs\.|Shri|Smt\.)\s*/, '')
 
 function Team() {
-  const pm = team.find((m) => m.role === 'Program Manager') || team[0]
   const labs = [
     ['coworking.jpg', 'Co-working space'],
     ['lab-idea.jpg', 'IDEA Lab'],
@@ -767,20 +766,6 @@ function Team() {
             </div>
           </div>
         </div>
-
-        <aside className="relative flex flex-col items-start gap-6 overflow-hidden rounded-[28px] bg-gold-900 px-7 py-8 text-white sm:flex-row sm:items-center sm:gap-8 sm:px-9">
-          <div aria-hidden="true" className="absolute -right-[120px] -top-[160px] h-[420px] w-[420px] rounded-full opacity-55" style={{ background: 'radial-gradient(circle, #fad157 0 18%, #d98c39 18% 40%, #a8602a 40% 62%, rgba(58,36,27,0) 62%)' }} />
-          <Photo src={pm.photo} alt={pm.name} className="relative h-28 w-28 rounded-full border-4 border-gold-300 object-cover object-top" fallback={<Initials name={pm.name} className="relative h-28 w-28 text-2xl" />} />
-          <div className="relative flex min-w-0 flex-1 flex-col gap-2">
-            <span className="text-xs font-bold uppercase tracking-[0.12em] text-gold-300">Not sure where you fit?</span>
-            <h3 className="text-[30px] font-extrabold leading-tight">Talk to {pm.name.replace(/^(Mr\.|Ms\.|Dr\.)\s*/, '').split(' ')[0]}, our {pm.role}</h3>
-            <p className="max-w-[560px] text-[15px] leading-relaxed text-[#f1e3d6]">A 15-minute call to find your program, funding route and next step. No pitch deck needed.</p>
-          </div>
-          <div className="relative flex w-full flex-col gap-2 sm:w-auto sm:min-w-[240px]">
-            <a href={site.bookingUrl} className="btn-primary">Book a 15-min call</a>
-            <a href={`mailto:${site.email}`} className="py-2.5 text-center text-sm font-semibold text-gold-300 hover:underline">or email {site.email}</a>
-          </div>
-        </aside>
 
         <div className="flex flex-col gap-5">
           <div className="flex flex-wrap items-end justify-between gap-4">
