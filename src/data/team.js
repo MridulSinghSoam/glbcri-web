@@ -13,7 +13,7 @@ export const team = [
   { name: 'Mr. Akash Deep', role: 'Manager (IPR & E-Cell in-charge)', handles: 'IPR & E-Cell', topic: 'IPR & E-Cell', email: '', photo: '/images/glbcri/team-akash.jpg', linkedin: '' },
   // The sheet lists "Ms. Ashutosh Kumar"; names are shown without titles on the site.
   { name: 'Ashutosh Kumar', role: 'Assistant Manager', handles: 'Events', topic: 'Events', email: '', photo: '/images/glbcri/team-ashutosh.jpg', linkedin: '' },
-  { name: 'Mr. Love Kumar Sharma', role: 'Professional Assistant', handles: 'General enquiries', topic: 'General enquiry', email: '', photo: '/images/glbcri/team-love.jpg', linkedin: '' },
+  { name: 'Mr. Love Kumar Sharma', role: 'Professional Assistant', handles: 'General enquiries', topic: 'General enquiry', email: 'oa.glbcri@glbitm.ac.in', photo: '/images/glbcri/team-love.jpg', linkedin: '' },
 ]
 
 export const contactPerson = team[0]

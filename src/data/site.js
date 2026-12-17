@@ -16,16 +16,17 @@ export const site = {
     mapUrl: 'https://maps.google.com/?q=GL+Bajaj+Institute+of+Technology+and+Management+Greater+Noida',
     mapEmbed: 'https://maps.google.com/maps?q=GL%20Bajaj%20Institute%20of%20Technology%20and%20Management%2C%20Greater%20Noida&z=15&output=embed',
   },
-  phone: '+91 78350 05147',
-  phoneHref: 'tel:+917835005147',
-  whatsappHref: 'https://wa.me/917835005147',
-  email: 'glbcri@glbitm.ac.in',
+  // Main contact: Love Kumar Sharma, Professional Assistant (17 Dec 2026).
+  phone: '+91 70788 99711',
+  phoneHref: 'tel:+917078899711',
+  whatsappHref: 'https://wa.me/917078899711',
+  email: 'oa.glbcri@glbitm.ac.in',
   officeHours: [
     { days: 'Monday – Friday', time: '9:00 AM – 5:00 PM' }, // CONFIRM
     { days: 'Saturday – Sunday', time: 'Closed' },
   ],
   // CONFIRM: a Calendly / Google Calendar booking link for the 15-min call.
-  bookingUrl: 'mailto:glbcri@glbitm.ac.in?subject=Book%20a%2015-min%20call',
+  bookingUrl: 'mailto:oa.glbcri@glbitm.ac.in?subject=Book%20a%2015-min%20call',
   replyPromise: '7 working days', // CONFIRM
 
   // How "Apply" works:
