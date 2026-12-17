@@ -61,14 +61,10 @@ function StagePicker() {
           )
         })}
       </div>
-      <div className="min-w-0 flex-[1_1_300px] border-t border-dashed border-[#EADBC6] pt-3 sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0" aria-live="polite">
-        <p className="font-display text-[14.5px] font-bold text-[#513529]">{rec.program}</p>
-        <p className="mt-0.5 text-[12.5px] leading-[1.4] text-[#5E463B]">
-          {rec.why}{' '}
-          <Link to={rec.to} className="inline-flex items-center gap-1 whitespace-nowrap font-semibold text-[#8A5A2B] underline-offset-2 hover:underline">
-            {rec.cta} <Icon name="arrow" className="h-3 w-3" />
-          </Link>
-        </p>
+      <div className="flex min-w-0 flex-[0_1_auto] items-center border-t border-dashed border-[#EADBC6] pt-3 sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0" aria-live="polite">
+        <Link aria-label={`${rec.cta} — ${rec.program}`} to={rec.to} className="inline-flex min-h-[40px] items-center gap-2 whitespace-nowrap rounded-full bg-[#513529] px-5 py-2.5 text-[13.5px] font-semibold text-white transition hover:bg-[#3a241b] hover:text-white">
+          {rec.cta} <Icon name="arrow" className="h-3.5 w-3.5" />
+        </Link>
       </div>
     </div>
   )
@@ -171,18 +167,6 @@ function Hero() {
               <span>UP seed capital</span><span className="font-semibold text-[#3B2419]">up to ₹7.5 lakh</span>
             </span>
           </Link>
-          <div className={`${cardBase} flex flex-col gap-[7px] px-[13px] py-[11px] text-[12.5px] leading-[1.3] min-[1360px]:absolute min-[1360px]:right-[52px] min-[1360px]:top-[166px] min-[1360px]:w-[232px] min-[1360px]:-rotate-3`}>
-            <Link to="/programs#mentors" className="flex items-center gap-[9px] text-[#513529]">
-              <span className="grid h-7 w-7 flex-none place-items-center rounded-lg bg-[#FCEFC7]"><Icon name="users" className="h-[15px] w-[15px]" /></span>
-              1:1 mentors who have built companies
-            </Link>
-            <Link to="/funding#facilities" className="flex items-center gap-[9px] text-[#513529]">
-              <span className="grid h-7 w-7 flex-none place-items-center rounded-lg bg-[#FCEFC7]">
-                <svg viewBox="0 0 24 24" className="h-[15px] w-[15px]" fill="none" stroke="#513529" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3" /><path d="M7.5 15h9" /></svg>
-              </span>
-              Labs to build in, Greater Noida
-            </Link>
-          </div>
         </div>
 
         <StagePicker />
