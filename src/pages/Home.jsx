@@ -26,93 +26,179 @@ const STAGES = [
   { id: 'raising', label: 'Raising money', program: 'Acceleration', why: 'Pitch training, investor meets and demo day.', cta: 'Get investor-ready', to: '/apply?program=acceleration' },
 ]
 
+// Layout follows the "Homepage hero" design: at 1360px+ everything sits on one
+// absolutely-positioned 1440×726 stage (the min-[1360px]: classes) (cards around the headline, campus photo with a
+// sun behind it, stage picker over the photo). Below that it stacks in reading order.
+function TrophyIcon({ className, stroke }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke={stroke} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z" />
+      <path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3" />
+    </svg>
+  )
+}
+
 function StagePicker() {
   const [picked, setPicked] = useState('mvp')
   const rec = STAGES.find((s) => s.id === picked)
   return (
-    <div className="flex flex-col gap-3.5 rounded-[20px] border border-[#eadfd3] bg-white p-5 shadow-[0_1px_2px_rgba(81,53,41,.06),0_20px_40px_-24px_rgba(81,53,41,.28)]">
-      <p id="stage-label" className="text-[13px] font-bold uppercase tracking-[0.08em] text-gold-700">Where is your startup today?</p>
-      <div role="radiogroup" aria-labelledby="stage-label" className="flex flex-wrap gap-2">
-        {STAGES.map((s) => (
-          <button
-            key={s.id}
-            type="button"
-            role="radio"
-            aria-checked={picked === s.id}
-            onClick={() => setPicked(s.id)}
-            className={`min-h-[44px] rounded-full border px-4 text-sm font-semibold transition ${picked === s.id ? 'border-gold-300 bg-gold-300 text-gold-950' : 'border-[#eadfd3] bg-white text-ink-soft hover:border-gold-400'}`}
-          >
-            {s.label}
-          </button>
-        ))}
+    <div className="order-4 flex flex-wrap items-center gap-4 rounded-[18px] border border-[#EFE3D3] bg-white px-5 py-3 shadow-[0_14px_36px_rgba(81,53,41,0.14)] min-[1360px]:absolute min-[1360px]:bottom-[54px] min-[1360px]:left-1/2 min-[1360px]:w-[1180px] min-[1360px]:max-w-[calc(100%-32px)] min-[1360px]:-translate-x-1/2">
+      <p id="stage-label" className="w-full text-[11px] font-bold uppercase leading-[1.4] tracking-[0.12em] text-[#8A5A2B] sm:w-[150px] sm:flex-none">Where is your startup today?</p>
+      <div role="radiogroup" aria-labelledby="stage-label" className="flex flex-[1_1_560px] flex-wrap gap-[7px]">
+        {STAGES.map((s) => {
+          const on = picked === s.id
+          return (
+            <button
+              key={s.id}
+              type="button"
+              role="radio"
+              aria-checked={on}
+              onClick={() => setPicked(s.id)}
+              className={`min-h-[36px] rounded-full border px-[13px] py-2 text-[13px] text-[#3B2419] transition ${on ? 'border-[#F6C945] bg-[#F6C945] font-bold' : 'border-[#E6D8C6] bg-white font-medium hover:border-[#D98B3A]'}`}
+            >
+              {s.label}
+            </button>
+          )
+        })}
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-dashed border-[#eadfd3] pt-3.5" aria-live="polite">
-        <div className="min-w-0 flex-[1_1_240px]">
-          <p className="text-[15px] font-bold">{rec.program}</p>
-          <p className="text-sm text-ink-soft">{rec.why}</p>
-        </div>
-        <Link to={rec.to} className="btn whitespace-nowrap bg-gold-800 font-bold text-white hover:bg-gold-900">
-          {rec.cta} <Icon name="arrow" className="h-4 w-4" />
-        </Link>
+      <div className="min-w-0 flex-[1_1_300px] border-t border-dashed border-[#EADBC6] pt-3 sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0" aria-live="polite">
+        <p className="font-display text-[14.5px] font-bold text-[#513529]">{rec.program}</p>
+        <p className="mt-0.5 text-[12.5px] leading-[1.4] text-[#5E463B]">
+          {rec.why}{' '}
+          <Link to={rec.to} className="inline-flex items-center gap-1 whitespace-nowrap font-semibold text-[#8A5A2B] underline-offset-2 hover:underline">
+            {rec.cta} <Icon name="arrow" className="h-3 w-3" />
+          </Link>
+        </p>
       </div>
     </div>
   )
 }
 
+const cardBase = 'rounded-2xl border border-[#EFE3D3] bg-white shadow-[0_12px_30px_rgba(81,53,41,0.12)]'
+const backedBy = ['DST NIDHI-PRAYAS', 'Ministry of MSME', 'UP Startup Policy', 'AKTU', 'GLBITM']
+
 function Hero() {
   return (
-    <section className="container-x">
-      <div className="flex flex-col gap-12 pb-8 pt-6 lg:flex-row lg:items-stretch lg:pt-8">
-        <div className="flex flex-1 flex-col justify-center gap-6 lg:py-6">
-          <Link to="/events/smart-india-hackathon-2025" className="inline-flex items-center gap-2 self-start rounded-full bg-[#fbf3e4] py-1.5 pl-1.5 pr-3 text-[13px] font-semibold text-gold-800">
-            <span className="rounded-full bg-gold-800 px-2.5 py-1 text-[11px] font-bold text-gold-300">Hosted</span>
-            Smart India Hackathon 2025 Grand Finale
-            <Icon name="arrow" className="h-3.5 w-3.5" />
+    <div className="bg-[#FFFCF7] text-[#513529]">
+      <section className="relative mx-auto flex max-w-[1440px] flex-col gap-4 overflow-hidden px-4 pb-6 pt-6 min-[1360px]:block min-[1360px]:h-[726px] min-[1360px]:p-0">
+        {/* sun + orbit decorations (desktop stage only) */}
+        <div aria-hidden="true" className="absolute bottom-[150px] left-1/2 hidden h-[330px] w-[760px] -translate-x-1/2 rounded-t-[380px] bg-[#FCEFC7] min-[1360px]:block" />
+        <svg aria-hidden="true" viewBox="0 0 1440 726" className="absolute inset-0 hidden h-full w-full min-[1360px]:block">
+          <ellipse cx="720" cy="470" rx="690" ry="150" transform="rotate(-4 720 470)" fill="none" stroke="#513529" strokeOpacity="0.2" strokeWidth="1.5" />
+          <path d="M800 420 C 860 360, 930 320, 1010 292" fill="none" stroke="#D98B3A" strokeWidth="2" strokeDasharray="3 8" strokeLinecap="round" />
+          <path d="M318 60 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#F6C945" />
+          <path d="M1122 300 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#D98B3A" fillOpacity="0.8" />
+          <circle cx="40" cy="520" r="5" fill="#D98B3A" />
+          <circle cx="1400" cy="430" r="5" fill="#F6C945" stroke="#513529" strokeWidth="1.5" />
+        </svg>
+
+        {/* campus */}
+        <div className="relative order-3 min-[1360px]:static">
+          <div aria-hidden="true" className="absolute bottom-[18%] left-1/2 h-[70%] w-[56%] -translate-x-1/2 rounded-t-full bg-[#FCEFC7] min-[1360px]:hidden" />
+          <img
+            src={IMG + 'campus-hero.webp'}
+            srcSet={`${IMG}campus-hero-1400.webp 1400w, ${IMG}campus-hero.webp 2760w`}
+            sizes="(min-width: 1360px) 1400px, 100vw"
+            width="2760"
+            height="762"
+            alt="G.L. Bajaj campus, Greater Noida"
+            fetchPriority="high"
+            className="hero-campus relative block h-auto w-full min-[1360px]:absolute min-[1360px]:bottom-[34px] min-[1360px]:left-1/2 min-[1360px]:w-[1400px] min-[1360px]:max-w-none min-[1360px]:-translate-x-1/2"
+          />
+        </div>
+
+        {/* headline */}
+        <div className="relative order-1 mx-auto flex max-w-[760px] flex-col items-center text-center min-[1360px]:pt-[22px]">
+          <Link to="/events/aktu-leader-incubator-award-2026" className="inline-flex items-center gap-2 rounded-full border border-[#EFE3D3] bg-white py-1.5 pl-[7px] pr-3.5 text-[13px] font-medium text-[#513529] hover:text-[#3a241b]">
+            <span className="grid h-5 w-5 place-items-center rounded-full bg-[#F6C945]"><TrophyIcon className="h-3 w-3" stroke="#513529" /></span>
+            Winner · AKTU Leader Incubator Award 2026
+            <Icon name="arrow" className="h-[13px] w-[13px]" />
           </Link>
-          <h1 className="text-[34px] font-extrabold leading-none min-[400px]:text-[40px] sm:text-6xl xl:text-[68px]">
+          <h1 className="mt-3.5 font-display text-[34px] font-extrabold leading-[1.04] tracking-[-0.035em] text-[#3B2419] min-[400px]:text-[40px] min-[1360px]:text-[50px]">
             Fueling the next generation of{' '}
-            <span className="relative whitespace-nowrap text-gold-800">
+            <span className="relative inline-block">
               entrepreneurs.
-              <svg aria-hidden="true" viewBox="0 0 300 20" preserveAspectRatio="none" className="absolute -bottom-2.5 left-0 h-4 w-full">
-                <path d="M4 14 C 80 4, 180 2, 296 10" fill="none" stroke="#d98c39" strokeWidth="6" strokeLinecap="round" />
+              <svg aria-hidden="true" viewBox="0 0 400 18" preserveAspectRatio="none" className="absolute -bottom-[9px] left-0 h-[11px] w-full">
+                <path d="M4 12 C 110 3, 260 3, 396 9" fill="none" stroke="#D98B3A" strokeWidth="5" strokeLinecap="round" />
               </svg>
             </span>
           </h1>
-          <p className="max-w-[520px] text-lg leading-relaxed text-ink-soft">
+          <p className="mt-4 max-w-[640px] text-base leading-normal text-[#5E463B] sm:text-[17px]">
             From a first idea to a funded company. Prototype grants up to ₹10 lakh, mentors who have built companies, and labs to build in, in Greater Noida.
           </p>
-          <StagePicker />
+          <div className="mt-[18px] flex flex-wrap justify-center gap-3">
+            <Link to="/apply" className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full bg-[#513529] px-6 py-[13px] text-[15.5px] font-semibold text-white transition hover:bg-[#3a241b] hover:text-white">
+              Apply for incubation <Icon name="arrow" className="h-4 w-4" />
+            </Link>
+            <a href={site.bookingUrl} className="inline-flex min-h-[44px] items-center rounded-full border-[1.5px] border-[#513529] bg-white px-6 py-3 text-[15.5px] font-semibold text-[#513529] transition hover:bg-[#FCEFC7]">
+              Talk to our team
+            </a>
+          </div>
         </div>
 
-        <div className="relative min-h-[460px] flex-1 sm:min-h-[600px]">
-          <div aria-hidden="true" className="absolute -right-3 bottom-14 top-10 hidden w-4/5 rotate-3 overflow-hidden rounded-[28px] shadow-lift sm:block">
-            <Photo src={IMG + 'hero-hackathon.jpg'} alt="" className="h-full w-full object-cover object-[28%_center]" />
-          </div>
-          <div className="absolute bottom-8 left-0 right-0 top-4 overflow-hidden rounded-[28px] bg-gold-200 shadow-[0_30px_60px_-30px_rgba(81,53,41,.55)] sm:right-6">
-            <Photo src={IMG + 'hero-aktu-award.jpg'} alt="The GLBCRI team receiving the AKTU Leader Incubator Award 2026 at UP Startup Samvad, Lucknow" className="h-full w-full object-cover object-[52%_center]" loading="eager" />
-          </div>
-          <div className="absolute right-0 top-0 flex items-center gap-3 rounded-[18px] bg-white px-4 py-3.5 shadow-lift">
-            <span className="grid h-11 w-11 place-items-center rounded-xl bg-gold-300 text-gold-800"><Icon name="rupee" className="h-[22px] w-[22px]" strokeWidth={2} /></span>
+        {/* rocket */}
+        <div aria-hidden="true" className="hero-rocket absolute left-[1000px] top-[236px] hidden h-[66px] w-[66px] min-[1360px]:block">
+          <svg viewBox="0 0 64 64" width="66" height="66">
+            <path d="M32 4c9 7 13 18 12 32H20C19 22 23 11 32 4z" fill="#FFFFFF" stroke="#513529" strokeWidth="2.4" strokeLinejoin="round" />
+            <circle cx="32" cy="22" r="5" fill="#F6C945" stroke="#513529" strokeWidth="2.4" />
+            <path d="M20 30l-8 9v6l9-4M44 30l8 9v6l-9-4" fill="#D98B3A" stroke="#513529" strokeWidth="2.4" strokeLinejoin="round" />
+            <path d="M26 36v5h12v-5" fill="none" stroke="#513529" strokeWidth="2.4" strokeLinejoin="round" />
+            <path d="M28 43c0 6 4 11 4 15 0-4 4-9 4-15z" fill="#F6C945" stroke="#D98B3A" strokeWidth="2" strokeLinejoin="round" />
+          </svg>
+        </div>
+
+        {/* floating cards: a grid on small screens, scattered around the headline on the desktop stage */}
+        <div className="order-2 grid gap-3 sm:grid-cols-2 min-[1360px]:contents">
+          <Link to="/events/aktu-leader-incubator-award-2026" className={`${cardBase} flex items-center gap-[11px] p-3 text-[#513529] hover:text-[#513529] min-[1360px]:absolute min-[1360px]:left-7 min-[1360px]:top-[30px] min-[1360px]:w-[268px] min-[1360px]:-rotate-3`}>
+            <span className="grid h-[42px] w-[42px] flex-none place-items-center rounded-xl bg-[#513529]"><TrophyIcon className="h-5 w-5" stroke="#F6C945" /></span>
             <span className="flex flex-col">
-              <strong className="font-display text-[22px] font-extrabold">Up to ₹10 L</strong>
-              <span className="text-xs text-ink-soft">Prototype grant · DST NIDHI PRAYAS</span>
-            </span>
-          </div>
-          <Link to="/events/aktu-leader-incubator-award-2026" className="absolute bottom-0 left-3 flex max-w-[360px] items-center gap-3.5 rounded-[18px] bg-white px-4 py-3.5 shadow-lift sm:left-6">
-            <span className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-[14px] bg-gold-800 text-gold-300"><Icon name="trophy" className="h-[26px] w-[26px]" strokeWidth={1.9} /></span>
-            <span className="flex flex-col">
-              <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-gold-600">Winner · 10 Sep 2026</span>
-              <strong className="text-[15px]">AKTU Leader Incubator Award 2026</strong>
-              <span className="text-xs text-ink-soft">UP Startup Samvad, Lucknow</span>
+              <span className="text-[10.5px] font-bold tracking-[0.1em] text-[#8A5A2B]">WINNER · 10 SEP 2026</span>
+              <strong className="mt-px font-display text-sm font-bold leading-[1.3]">AKTU Leader Incubator Award 2026</strong>
+              <span className="mt-px text-[11.5px] text-[#6B5146]">UP Startup Samvad, Lucknow</span>
             </span>
           </Link>
-          <div className="absolute bottom-[76px] right-10 hidden flex-col rounded-2xl bg-gold-800 px-[18px] py-3.5 text-white shadow-lift sm:flex">
-            <strong className="font-display text-[30px] font-extrabold leading-none text-gold-300">{portfolio.length}</strong>
-            <span className="text-xs text-[#f1e3d6]">startups incubated</span>
+          <Link to="/startups" className="rounded-2xl bg-[#513529] px-[15px] py-3 text-white shadow-[0_12px_30px_rgba(81,53,41,0.22)] hover:text-white min-[1360px]:absolute min-[1360px]:left-16 min-[1360px]:top-[158px] min-[1360px]:w-[180px] min-[1360px]:rotate-3">
+            <span className="flex items-center justify-between">
+              <span className="font-display text-[34px] font-extrabold leading-none text-[#F6C945]">{portfolio.length}</span>
+              <svg viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="#F6C945" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 17l6-6 4 4 6-7" /><path d="M15 8h5v5" /></svg>
+            </span>
+            <span className="mt-[5px] block text-[13px] text-[#F3E7DA]">startups incubated</span>
+          </Link>
+          <Link to="/funding" className={`${cardBase} block px-3.5 py-3 text-[#513529] hover:text-[#513529] min-[1360px]:absolute min-[1360px]:right-7 min-[1360px]:top-[30px] min-[1360px]:w-[268px] min-[1360px]:rotate-3`}>
+            <span className="flex items-center gap-[11px]">
+              <span className="grid h-10 w-10 flex-none place-items-center rounded-[11px] bg-[#F6C945] font-display text-[19px] font-extrabold text-[#3B2419]">₹</span>
+              <span className="flex flex-col">
+                <span className="text-[11.5px] text-[#6B5146]">Prototype grants</span>
+                <strong className="font-display text-xl font-extrabold tracking-[-0.02em] text-[#3B2419]">up to ₹10 lakh</strong>
+              </span>
+            </span>
+            <span className="mt-2 flex justify-between border-t border-[#F1E8DC] pt-2 text-xs text-[#5E463B]">
+              <span>UP seed capital</span><span className="font-semibold text-[#3B2419]">up to ₹7.5 lakh</span>
+            </span>
+          </Link>
+          <div className={`${cardBase} flex flex-col gap-[7px] px-[13px] py-[11px] text-[12.5px] leading-[1.3] min-[1360px]:absolute min-[1360px]:right-[52px] min-[1360px]:top-[166px] min-[1360px]:w-[232px] min-[1360px]:-rotate-3`}>
+            <Link to="/programs#mentors" className="flex items-center gap-[9px] text-[#513529]">
+              <span className="grid h-7 w-7 flex-none place-items-center rounded-lg bg-[#FCEFC7]"><Icon name="users" className="h-[15px] w-[15px]" /></span>
+              1:1 mentors who have built companies
+            </Link>
+            <Link to="/funding#facilities" className="flex items-center gap-[9px] text-[#513529]">
+              <span className="grid h-7 w-7 flex-none place-items-center rounded-lg bg-[#FCEFC7]">
+                <svg viewBox="0 0 24 24" className="h-[15px] w-[15px]" fill="none" stroke="#513529" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3" /><path d="M7.5 15h9" /></svg>
+              </span>
+              Labs to build in, Greater Noida
+            </Link>
           </div>
         </div>
-      </div>
-    </section>
+
+        <StagePicker />
+
+        {/* backed by */}
+        <div className="order-5 flex flex-wrap items-center justify-center gap-x-[26px] gap-y-2 pt-1 min-[1360px]:absolute min-[1360px]:bottom-3 min-[1360px]:left-0 min-[1360px]:right-0 min-[1360px]:pt-0">
+          <span className="w-full text-center text-[11px] font-bold tracking-[0.12em] text-[#8A5A2B] sm:w-auto">BACKED &amp; RECOGNISED BY</span>
+          {backedBy.map((b) => <span key={b} className="font-display text-[15px] font-extrabold text-[#6B5146]">{b}</span>)}
+        </div>
+      </section>
+    </div>
   )
 }
 

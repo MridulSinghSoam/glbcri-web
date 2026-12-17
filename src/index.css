@@ -32,3 +32,15 @@
   .glow { @apply pointer-events-none absolute rounded-full bg-gold-300/25 blur-3xl; }
   .h-section { @apply font-display text-4xl font-extrabold leading-[1.04] tracking-tightest sm:text-[52px]; }
 }
+
+/* Home hero: campus photo fades out at the bottom and both sides; the rocket bobs. */
+.hero-campus {
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 97%), linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, #000 62%, transparent 97%), linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+  mask-composite: intersect;
+}
+@keyframes hero-rocket { 0%, 100% { transform: translateY(0) rotate(38deg); } 50% { transform: translateY(-10px) rotate(38deg); } }
+.hero-rocket { animation: hero-rocket 4s ease-in-out infinite; transform: rotate(38deg); }
+@media (prefers-reduced-motion: reduce) { .hero-rocket { animation: none; } }
+
