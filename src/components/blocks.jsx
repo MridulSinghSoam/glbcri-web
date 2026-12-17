@@ -142,7 +142,7 @@ export function InstagramFeed() {
                 loading="lazy"
                 scrolling="no"
                 allow="autoplay; encrypted-media; picture-in-picture; clipboard-write"
-                className="block h-[600px] w-full border-0"
+                className="block h-[578px] w-full border-0"
               />
             </div>
           ))}
