@@ -721,11 +721,11 @@ function Team() {
           <p className="max-w-[560px] text-[17px] leading-relaxed text-ink-soft">A small team that reads every application and answers every founder personally.</p>
         </div>
 
-        {/* Whole team in one row on desktop: leadership (2) | core team (4). Phones: two per row. */}
-        <div className="grid gap-10 lg:grid-cols-[2fr_auto_4fr] lg:gap-6">
+        {/* Leadership on top, core team below; compact cards so the team fits on about one screen. */}
+        <div className="mx-auto flex w-full max-w-[820px] flex-col gap-10">
           <div className="flex flex-col gap-4">
-            <h3 className="text-center text-xs font-bold uppercase tracking-[0.14em] text-gold-700 lg:text-left">Leadership</h3>
-            <div className="grid grid-cols-2 gap-4">
+            <h3 className="text-center text-xs font-bold uppercase tracking-[0.14em] text-gold-700">Leadership</h3>
+            <div className="mx-auto grid w-full grid-cols-2 gap-4 sm:max-w-[400px]">
               {leadership.map((m, i) => (
                 <figure key={m.name} className={`rounded-md bg-white p-2 pb-3 shadow-[0_2px_4px_rgba(81,53,41,.08),0_24px_40px_-24px_rgba(81,53,41,.4)] ${TILT[i % TILT.length]}`}>
                   <Photo src={m.photo} alt={m.name} className="aspect-[4/5] w-full rounded-[3px] object-cover object-top" fallback={<div className="grid aspect-[4/5] place-items-center bg-gold-100"><Initials name={m.name} /></div>} />
@@ -738,10 +738,8 @@ function Team() {
             </div>
           </div>
 
-          <div aria-hidden="true" className="hidden w-px self-stretch bg-[#eadfd3] lg:block" />
-
           <div className="flex flex-col gap-4">
-            <div className="flex flex-col items-center gap-0.5 text-center lg:flex-row lg:items-baseline lg:justify-between lg:text-left">
+            <div className="flex flex-col items-center gap-0.5 text-center">
               <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-gold-700">Core team</h3>
               <p className="text-[13px] text-ink-soft">Write to the person who handles your question.</p>
             </div>
