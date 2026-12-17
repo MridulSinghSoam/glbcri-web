@@ -5,6 +5,7 @@ import { Initials, Photo } from './ui'
 import { dateParts, formatDate, isToday, toDate } from '../lib/events'
 import { fetchInstagramPosts } from '../lib/instagram'
 import { site } from '../data/site'
+import { reels } from '../data/instagram'
 import { subscribe } from '../lib/api'
 
 /* ---------------- Countdown ---------------- */
@@ -116,46 +117,37 @@ export function InstagramFeed() {
   }, [])
   const ig = site.social.instagram
 
-  // Fallback tiles while loading or when no token is configured.
-  const fallback = [
-    { label: 'Pitch days', icon: 'trophy' },
-    { label: 'Workshops', icon: 'lab' },
-    { label: 'Demo days', icon: 'rocket' },
-    { label: 'Founder stories', icon: 'users' },
-    { label: 'Lab life', icon: 'chip' },
-    { label: 'Events', icon: 'calendar' },
-  ]
-
   return (
     <div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        {posts && posts.length > 0
-          ? posts.map((p) => (
-              <a key={p.id} href={p.permalink} target="_blank" rel="noreferrer" className="group relative aspect-square overflow-hidden rounded-2xl bg-gold-50">
-                <img src={p.image} alt={p.caption.slice(0, 120) || 'Instagram post from GLBCRI'} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-                {p.isVideo && <Icon name="play" className="absolute right-2 top-2 h-5 w-5 text-white drop-shadow" />}
-                <span className="absolute inset-0 flex items-end bg-gradient-to-t from-ink/70 to-transparent p-3 text-xs text-white opacity-0 transition group-hover:opacity-100">
-                  <span className="line-clamp-3">{p.caption}</span>
-                </span>
-              </a>
-            ))
-          : fallback.map((f, i) => (
-              <a
-                key={f.label}
-                href={ig.url || '/events'}
-                target={ig.url ? '_blank' : undefined}
-                rel="noreferrer"
-                className={`group relative flex aspect-square flex-col justify-between overflow-hidden rounded-2xl p-4 ${posts === null ? 'animate-pulse' : ''} ${i % 3 === 0 ? 'bg-gold-500 text-white' : i % 3 === 1 ? 'bg-gold-100 text-gold-800' : 'bg-ink text-white'}`}
-              >
-                <Icon name="instagram" className="h-5 w-5 opacity-70" />
-                <span>
-                  <Icon name={f.icon} className="mb-2 h-7 w-7" />
-                  <span className="block text-sm font-bold">{f.label}</span>
-                  {ig.handle && <span className="block text-[11px] opacity-70">@{ig.handle}</span>}
-                </span>
-              </a>
-            ))}
-      </div>
+      {posts && posts.length > 0 ? (
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          {posts.map((p) => (
+            <a key={p.id} href={p.permalink} target="_blank" rel="noreferrer" className="group relative aspect-square overflow-hidden rounded-2xl bg-gold-50">
+              <img src={p.image} alt={p.caption.slice(0, 120) || 'Instagram post from GLBCRI'} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+              {p.isVideo && <Icon name="play" className="absolute right-2 top-2 h-5 w-5 text-white drop-shadow" />}
+              <span className="absolute inset-0 flex items-end bg-gradient-to-t from-ink/70 to-transparent p-3 text-xs text-white opacity-0 transition group-hover:opacity-100">
+                <span className="line-clamp-3">{p.caption}</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        // No access token: the latest reels through Instagram's embed player (plays on the page).
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {reels.slice(0, 3).map((code, i) => (
+            <div key={code} className={`overflow-hidden rounded-2xl border border-[#eadfd3] bg-white shadow-[0_20px_40px_-28px_rgba(81,53,41,.45)] ${i === 2 ? 'hidden lg:block' : ''}`}>
+              <iframe
+                src={`https://www.instagram.com/reel/${code}/embed/`}
+                title={`GLBCRI Instagram reel ${i + 1}`}
+                loading="lazy"
+                scrolling="no"
+                allow="autoplay; encrypted-media; picture-in-picture; clipboard-write"
+                className="block h-[600px] w-full border-0"
+              />
+            </div>
+          ))}
+        </div>
+      )}
       {ig.url && (
         <div className="mt-8 text-center">
           <a href={ig.url} target="_blank" rel="noreferrer" className="btn-outline">
