@@ -13,7 +13,6 @@
 
 import { events } from '../data/events'
 import { albums, newsletters, setPress } from '../data/media'
-import { team } from '../data/team'
 import { mentors } from '../data/programs'
 import { startups as stories, testimonials } from '../data/startups'
 import { portfolio } from '../data/portfolio'
@@ -29,7 +28,7 @@ export const headers = { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE
 // News posts from the admin panel (the site had none before). One can be pinned to the announcement bar.
 export const news = []
 
-const CACHE = 'glbcri:cms:v1'
+const CACHE = 'glbcri:cms:v2'
 let lastJson = ''
 
 const strip = ({ updatedAt, order, ...rest }) => rest
@@ -54,7 +53,10 @@ function apply(byCollection) {
     }
     setPress(groups)
   }
-  if (c('team').length) replaceAll(team, c('team').map(strip))
+  // Team comes from src/data/team.js (GLBCRI_Leadership_and_Team-v3.xlsx, 17 Dec 2026). The admin
+  // panel's saved team list is out of date, so it is not applied. To manage the team from the admin
+  // panel again, update the list there and restore:
+  //   if (c('team').length) replaceAll(team, c('team').map(strip))
   if (c('mentors').length) replaceAll(mentors, c('mentors').map((m) => ({ ...strip(m), tags: m.tags || [] })))
   if (c('startups').length) {
     replaceAll(portfolio, c('startups').map((s) => ({ ...strip(s), founders: s.founders || [] })).sort((a, b) => a.name.localeCompare(b.name)))
