@@ -6,7 +6,7 @@ import { site } from '../data/site'
 import { submitContact } from '../lib/api'
 import { useSeo } from '../lib/useSeo'
 
-const interests = ['Incubation', 'DST NIDHI PRAYAS', 'Startup India', 'MSME', 'Funding', 'Mentorship', 'Events', 'Partnership', 'Media', 'General enquiry', 'Other']
+const interests = ['Incubation', 'DST NIDHI PRAYAS', 'Startup India', 'MSME', 'IPR & E-Cell', 'Funding', 'Mentorship', 'Events', 'Partnership', 'Media', 'General enquiry', 'Other']
 
 export default function Contact() {
   useSeo('Contact', 'Contact GLBCRI, GL Bajaj Centre for Research and Incubation, Knowledge Park III, Greater Noida.')

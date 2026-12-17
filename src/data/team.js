@@ -1,13 +1,19 @@
 // Team as listed on glbcri.org/OurTeam.php (read 31 Oct 2026).
 // Add photo (/public/images/team/<file>), email and LinkedIn for each person.
 // `handles` = what founders should contact this person about (shown as the button under their photo on Home).
+// From GLBCRI_Leadership_and_Team-v3.xlsx (17 Dec 2026).
+export const leadership = [
+  { name: 'Mr. Pankaj Agarwal', role: 'Vice Chairman, GL Bajaj Group, and Director, GLBCRI', photo: '/images/glbcri/team-pankaj-agarwal.jpg' },
+  { name: 'Dr. S.P. Mishra', role: 'Advisor (Incubation and social entrepreneurship)', photo: '/images/glbcri/team-sp-mishra.jpg' },
+]
+
+// Core team. `handles` is the topic shown on each person's "Ask about" contact button.
 export const team = [
-  { name: 'Dr. P.S. Pandey', role: 'General Manager', handles: 'DST NIDHI PRAYAS', topic: 'DST NIDHI PRAYAS', email: 'glbcri@glbitm.ac.in', photo: '/images/glbcri/team-pandey.jpg', linkedin: '' },
   { name: 'Mr. Abhishek Pratap Gautam', role: 'Program Manager', handles: 'Startup India', topic: 'Startup India', email: '', photo: '/images/glbcri/team-abhishek.jpg', linkedin: '' },
-  { name: 'Mr. Akash Deep', role: 'Member & IIC Convenor', handles: 'MSME', topic: 'MSME', email: '', photo: '/images/glbcri/team-akash.jpg', linkedin: '' },
+  { name: 'Mr. Akash Deep', role: 'Manager (IPR & E-Cell in-charge)', handles: 'IPR & E-Cell', topic: 'IPR & E-Cell', email: '', photo: '/images/glbcri/team-akash.jpg', linkedin: '' },
+  // The sheet lists "Ms. Ashutosh Kumar"; names are shown without titles on the site.
+  { name: 'Ashutosh Kumar', role: 'Assistant Manager', handles: 'Events', topic: 'Events', email: '', photo: '/images/glbcri/team-ashutosh.jpg', linkedin: '' },
   { name: 'Mr. Love Kumar Sharma', role: 'Professional Assistant', handles: 'General enquiries', topic: 'General enquiry', email: '', photo: '/images/glbcri/team-love.jpg', linkedin: '' },
-  // CONFIRM: full name and title (photo added 9 Nov 2026)
-  { name: 'Mr. Ashutosh', role: 'Events Coordinator', handles: 'Events', topic: 'Events', email: '', photo: '/images/glbcri/team-ashutosh.jpg', linkedin: '' },
 ]
 
 export const contactPerson = team[0]

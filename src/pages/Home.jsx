@@ -7,7 +7,7 @@ import { ipStats, recognitionLogos, site, stats } from '../data/site'
 import { mentors } from '../data/programs'
 import { startupLogos, startups, testimonials } from '../data/startups'
 import { portfolio } from '../data/portfolio'
-import { team } from '../data/team'
+import { leadership, team } from '../data/team'
 import { dateParts, formatDate, getPast, getUpcoming, isToday, toDate } from '../lib/events'
 import { useSeo } from '../lib/useSeo'
 
@@ -108,13 +108,8 @@ function Hero() {
         </div>
 
         {/* headline */}
-        <div className="relative order-1 mx-auto flex max-w-[760px] flex-col items-center text-center min-[1360px]:pt-[22px]">
-          <Link to="/events/aktu-leader-incubator-award-2026" className="inline-flex items-center gap-2 rounded-full border border-[#EFE3D3] bg-white py-1.5 pl-[7px] pr-3.5 text-[13px] font-medium text-[#513529] hover:text-[#3a241b]">
-            <span className="grid h-5 w-5 place-items-center rounded-full bg-[#F6C945]"><TrophyIcon className="h-3 w-3" stroke="#513529" /></span>
-            Winner · AKTU Leader Incubator Award 2026
-            <Icon name="arrow" className="h-[13px] w-[13px]" />
-          </Link>
-          <h1 className="mt-3.5 font-display text-[34px] font-extrabold leading-[1.04] tracking-[-0.035em] text-[#3B2419] min-[400px]:text-[40px] min-[1360px]:text-[50px]">
+        <div className="relative order-1 mx-auto flex max-w-[760px] flex-col items-center text-center min-[1360px]:pt-[64px]">
+          <h1 className="font-display text-[34px] font-extrabold leading-[1.04] tracking-[-0.035em] text-[#3B2419] min-[400px]:text-[40px] min-[1360px]:text-[50px]">
             Fueling the next generation of{' '}
             <span className="relative inline-block">
               entrepreneurs.
@@ -705,6 +700,9 @@ function News() {
 /* 6 · TEAM + LABS + MENTORS ------------------------------------------------------------ */
 const TILT = ['-rotate-3', 'rotate-2 sm:mt-6', '-rotate-[1.5deg]', 'rotate-3 sm:mt-6', '-rotate-2']
 
+// Names show without Mr./Ms. (Dr. stays).
+const displayName = (n) => n.replace(/^(Mr\.|Ms\.|Mrs\.|Shri|Smt\.)\s*/, '')
+
 function Team() {
   const pm = team.find((m) => m.role === 'Program Manager') || team[0]
   const labs = [
@@ -723,27 +721,48 @@ function Team() {
           <p className="max-w-[560px] text-[17px] leading-relaxed text-ink-soft">A small team that reads every application and answers every founder personally.</p>
         </div>
 
-        <div className="grid grid-cols-2 gap-x-5 gap-y-8 px-1 sm:grid-cols-3 sm:gap-x-7 lg:grid-cols-5 lg:px-2">
-          {team.map((m, i) => (
-            <div key={m.name} className={`flex flex-col gap-3 ${i === team.length - 1 && team.length % 2 ? 'col-span-2 mx-auto w-1/2 sm:col-span-1 sm:mx-0 sm:w-auto' : ''}`}>
-              <figure className={`rounded-md bg-white p-3 pb-[18px] shadow-[0_2px_4px_rgba(81,53,41,.08),0_24px_40px_-24px_rgba(81,53,41,.4)] ${TILT[i % TILT.length]}`}>
+        <div className="flex flex-col gap-6">
+          <h3 className="text-center text-xs font-bold uppercase tracking-[0.14em] text-gold-700">Leadership</h3>
+          <div className="mx-auto grid w-full max-w-[760px] gap-6 sm:grid-cols-2 sm:gap-8">
+            {leadership.map((m, i) => (
+              <figure key={m.name} className={`rounded-md bg-white p-3 pb-5 shadow-[0_2px_4px_rgba(81,53,41,.08),0_24px_40px_-24px_rgba(81,53,41,.4)] ${i % 2 ? 'sm:rotate-[1.5deg]' : 'sm:-rotate-[1.5deg]'}`}>
                 <Photo src={m.photo} alt={m.name} className="aspect-[4/5] w-full rounded-[3px] object-cover object-top" fallback={<div className="grid aspect-[4/5] place-items-center bg-gold-100"><Initials name={m.name} /></div>} />
-                <figcaption className="flex flex-col gap-0.5 pt-3.5">
-                  <strong className="text-[15px] leading-snug">{m.name.replace(/^(Dr\.|Mr\.|Ms\.)\s*/, (t) => (t.startsWith('Dr') ? t : ''))}</strong>
-                  <span className="text-[13px] text-ink-soft">{m.role}</span>
+                <figcaption className="flex flex-col gap-1 px-1 pt-4">
+                  <strong className="font-display text-xl font-extrabold leading-snug">{displayName(m.name)}</strong>
+                  <span className="text-sm leading-snug text-ink-soft">{m.role}</span>
                 </figcaption>
               </figure>
-              {m.handles && (
-                <Link to={`/contact?topic=${encodeURIComponent(m.topic)}`} className="group flex min-h-[44px] items-center justify-between gap-2 rounded-full bg-gold-800 py-2 pl-4 pr-2 text-left text-white transition hover:bg-gold-900">
-                  <span className="flex min-w-0 flex-col leading-tight">
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-gold-300">Ask about</span>
-                    <span className="text-[12px] font-bold leading-tight sm:text-[13px]">{m.handles}</span>
-                  </span>
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gold-300 text-gold-900 transition group-hover:translate-x-0.5"><Icon name="arrow" className="h-3.5 w-3.5" /></span>
-                </Link>
-              )}
-            </div>
-          ))}
+            ))}
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-6">
+          <div className="flex flex-col items-center gap-1.5 text-center">
+            <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-gold-700">Core team</h3>
+            <p className="text-sm text-ink-soft">Write to the person who handles your question.</p>
+          </div>
+          <div className="grid grid-cols-2 gap-x-5 gap-y-8 px-1 sm:gap-x-7 lg:grid-cols-4 lg:px-2">
+            {team.map((m, i) => (
+              <div key={m.name} className="flex flex-col gap-3">
+                <figure className={`rounded-md bg-white p-3 pb-[18px] shadow-[0_2px_4px_rgba(81,53,41,.08),0_24px_40px_-24px_rgba(81,53,41,.4)] ${TILT[i % TILT.length]}`}>
+                  <Photo src={m.photo} alt={m.name} className="aspect-[4/5] w-full rounded-[3px] object-cover object-top" fallback={<div className="grid aspect-[4/5] place-items-center bg-gold-100"><Initials name={m.name} /></div>} />
+                  <figcaption className="flex flex-col gap-0.5 pt-3.5">
+                    <strong className="text-[15px] leading-snug">{displayName(m.name)}</strong>
+                    <span className="text-[13px] text-ink-soft">{m.role}</span>
+                  </figcaption>
+                </figure>
+                {m.handles && (
+                  <Link to={`/contact?topic=${encodeURIComponent(m.topic)}`} className="group flex min-h-[44px] items-center justify-between gap-2 rounded-full bg-gold-800 py-2 pl-4 pr-2 text-left text-white transition hover:bg-gold-900">
+                    <span className="flex min-w-0 flex-col leading-tight">
+                      <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-gold-300">Ask about</span>
+                      <span className="text-[12px] font-bold leading-tight sm:text-[13px]">{m.handles}</span>
+                    </span>
+                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gold-300 text-gold-900 transition group-hover:translate-x-0.5"><Icon name="arrow" className="h-3.5 w-3.5" /></span>
+                  </Link>
+                )}
+              </div>
+            ))}
+          </div>
         </div>
 
         <aside className="relative flex flex-col items-start gap-6 overflow-hidden rounded-[28px] bg-gold-900 px-7 py-8 text-white sm:flex-row sm:items-center sm:gap-8 sm:px-9">
