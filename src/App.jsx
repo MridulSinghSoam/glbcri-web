@@ -4,6 +4,7 @@ import { useSeo } from './lib/useSeo'
 import Home from './pages/Home'
 import Programs from './pages/Programs'
 import Funding from './pages/Funding'
+import StartupFunding from './pages/StartupFunding'
 import Startups from './pages/Startups'
 import { EventDetail, Events } from './pages/Events'
 import { Gallery, Newsletters, Press } from './pages/Media'
@@ -13,7 +14,7 @@ import Apply from './pages/Apply'
 import { AboutIic, Achievements, Ambassadors, Directors, ECell, Members, Mous, SubmitIicReport, VisionMission, Yukti } from './pages/Institute'
 
 function NotFound() {
-  useSeo('Page not found', 'This page has moved or doesn’t exist. Find programs, funding, startups and events at GLBCRI.')
+  useSeo('Page not found', 'This page has moved or doesn’t exist. Find programs, funding, startups and events at GLBCRI.', { noindex: true })
   return (
     <section className="container-x section text-center">
       <p className="text-7xl font-extrabold text-gold-300">404</p>
@@ -26,14 +27,14 @@ function NotFound() {
   )
 }
 
-export default function App() {
+export function AppRoutes() {
   return (
-    <BrowserRouter>
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="programs" element={<Programs />} />
           <Route path="funding" element={<Funding />} />
+          <Route path="startup-funding-greater-noida" element={<StartupFunding />} />
           <Route path="startups" element={<Startups />} />
           <Route path="events" element={<Events />} />
           {/* Media tabs come before :slug so "gallery" isn't read as an event slug */}
@@ -83,6 +84,9 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
-    </BrowserRouter>
   )
+}
+
+export default function App() {
+  return <BrowserRouter><AppRoutes /></BrowserRouter>
 }

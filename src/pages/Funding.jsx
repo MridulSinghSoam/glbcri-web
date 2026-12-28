@@ -88,7 +88,7 @@ export default function Funding() {
       </section>
 
       <section id="up-policy" className="container-x section scroll-mt-20">
-        <SectionHeading align="left" eyebrow="Start in UP" title="UP Startup Policy incentives" sub="As a Startin UP recognised incubator, GLBCRI helps its startups claim these state incentives." />
+        <SectionHeading align="left" eyebrow="Start in UP" title="UP Startup Policy 2026 incentives" sub="As a Startin UP recognised incubator, GLBCRI helps its startups claim these state incentives." />
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {upPolicy.map((u) => (
             <div key={u.name} className="card p-5">

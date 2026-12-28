@@ -22,7 +22,7 @@ function Eyebrow({ children, dark = false }) {
 const STAGES = [
   { id: 'idea', label: 'Just an idea', program: 'Pre-Incubation', why: 'Validate your idea and apply for up to ₹10 lakh in prototype funding.', cta: 'Start with Pre-Incubation', to: '/apply?program=pre-incubation' },
   { id: 'prototype', label: 'Prototype', program: 'Pre-Incubation + NIDHI PRAYAS', why: 'Finish your prototype with up to ₹10 lakh, mentors and our labs.', cta: 'Check PRAYAS eligibility', to: '/funding#prayas' },
-  { id: 'mvp', label: 'MVP ready', program: 'Full Incubation', why: 'Workspace, 1:1 mentors and UP seed capital up to ₹7.5 lakh.', cta: 'Scale with GLBCRI', to: '/apply?program=incubation' },
+  { id: 'mvp', label: 'MVP ready', program: 'Full Incubation', why: 'Workspace, 1:1 mentors and UP seed capital up to ₹15 lakh.', cta: 'Scale with GLBCRI', to: '/apply?program=incubation' },
   { id: 'revenue', label: 'Earning revenue', program: 'Acceleration', why: 'Go-to-market support, partnerships and trade-show showcases.', cta: 'Apply for Acceleration', to: '/apply?program=acceleration' },
   { id: 'raising', label: 'Raising money', program: 'Acceleration', why: 'Pitch training, investor meets and demo day.', cta: 'Get investor-ready', to: '/apply?program=acceleration' },
 ]
@@ -165,7 +165,7 @@ function Hero() {
               </span>
             </span>
             <span className="mt-2 flex justify-between border-t border-[#F1E8DC] pt-2 text-xs text-[#5E463B]">
-              <span>UP seed capital</span><span className="font-semibold text-[#3B2419]">up to ₹7.5 lakh</span>
+              <span>UP seed capital</span><span className="font-semibold text-[#3B2419]">up to ₹15 lakh</span>
             </span>
           </Link>
         </div>
@@ -452,10 +452,10 @@ function About() {
 
 /* 3 · ALREADY BUILDING ---------------------------------------------------------------- */
 const GROW = [
-  { icon: 'rupee', title: 'Unlock state funding', body: 'Seed capital up to ₹7.5 L + ₹17,500/month', to: '/funding#up-policy' },
+  { icon: 'rupee', title: 'Unlock state funding', body: 'Seed capital up to ₹15 L + ₹20,000/month', to: '/funding#up-policy' },
   { icon: 'users', title: 'Meet investors', body: 'Angel & VC connects, demo days, pitch arenas', to: '/programs#acceleration' },
   { icon: 'globe', title: 'Find customers', body: 'UP Trade Show, IITF, AI Impact Summit', to: '/events' },
-  { icon: 'shield', title: 'Protect your IP', body: 'Patent costs back: ₹2 L India, ₹10 L abroad', to: '/funding#up-policy' },
+  { icon: 'shield', title: 'Protect your IP', body: 'Help with patents, designs and copyrights', to: '/funding#up-policy' },
   { icon: 'network', title: 'Grow your team', body: 'GL Bajaj interns, HR and branding support', to: '/programs' },
   { icon: 'trophy', title: 'Look credible', body: 'MSME- & DST-recognised, AKTU Leader Incubator', to: '/about' },
 ]

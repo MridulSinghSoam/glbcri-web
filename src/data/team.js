@@ -37,7 +37,7 @@ export const facilities = [
 
 export const fundingRoutes = [
   { name: 'DST NIDHI PRAYAS prototype grant', amount: 'Up to ₹10 lakh', for: 'Individual innovators or early startups turning a science/tech idea into a physical prototype within 18 months.', cta: { label: 'Check eligibility', to: '/funding#prayas' }, highlight: true },
-  { name: 'UP Startup Policy (Start in UP)', amount: 'Up to ₹7.5 lakh', for: 'Sustenance allowance, a prototype grant and seed capital for DPIIT and Startin UP registered startups.', cta: { label: 'See the incentives', to: '/funding#up-policy' } },
+  { name: 'UP Startup Policy 2026 (Start in UP)', amount: 'Up to ₹15 lakh seed', for: 'Sustenance allowance, a prototype grant and seed capital for DPIIT and Startin UP registered startups.', cta: { label: 'See the incentives', to: '/funding#up-policy' } },
   { name: 'MSME Idea Hackathon', amount: 'Up to ₹15 lakh', for: 'GLBCRI is a host institute. Ideas in renewable energy, automotive, Industry 4.0, robotics and frontier tech.', cta: { label: 'See events', to: '/events' } },
   { name: 'Investor connects', amount: 'Equity rounds', for: 'Connections with angel investors, VCs and corporate partners through demo days and networking meets.', cta: { label: 'Explore Acceleration', to: '/programs#acceleration' } },
 ]
@@ -57,15 +57,16 @@ export const prayas = {
   preference: ['Women innovators', 'Young innovators', 'Bootstrapped or co-invested', 'Clear roadmap to commercialisation'],
 }
 
-// From glbcri.org/Start-in-UP.php — UP Startup Policy 2020 (First Amendment 2022).
+// UP Startup Policy 2026 (approved July 2026, replaces the 2020 policy). Amounts checked on 28 Dec 2026.
+export const upPolicySource = 'https://invest.up.gov.in/up-startup-policy-2026/'
 export const upPolicy = [
-  { name: 'Sustenance allowance', amount: '₹17,500 / month', note: 'For one year, idea-stage startups' },
-  { name: 'Prototype grant', amount: 'Up to ₹5 lakh', note: 'One time, for DPIIT + Startin UP registered startups' },
-  { name: 'Seed capital / marketing', amount: 'Up to ₹7.5 lakh', note: 'To launch your MVP, paid in 3 milestone tranches' },
-  { name: 'Patent filing', amount: '₹2 L / ₹10 L', note: 'Reimbursed for Indian / international patents' },
-  { name: 'Event participation', amount: '₹50k / ₹1 L', note: 'Reimbursed for national / international events' },
+  { name: 'Sustenance allowance', amount: '₹20,000 / month', note: 'For up to two years, until the prototype stage' },
+  { name: 'Prototype grant', amount: 'Up to ₹10 lakh', note: 'One time: 70% upfront, 30% on reimbursement' },
+  { name: 'Seed capital', amount: 'Up to ₹15 lakh', note: 'In two tranches, the second tied to milestones' },
+  { name: 'Matching grant', amount: 'Up to ₹5 crore', note: '50% of funds raised, for raises of ₹2 crore or more' },
+  { name: 'Event participation', amount: '₹50k / ₹2 L', note: 'Half the cost back, up to this limit, for national / international events' },
 ]
-export const upPolicyBonus = '50% extra on sustenance and seed capital for startups founded by women, divyangjan, transgender persons or EWS founders, or based in Purvanchal / Bundelkhand.'
+export const upPolicyBonus = '50% extra on seed capital and prototype grants for startups led by women, EWS, divyangjan or transgender founders (51%+ shareholding), based in Purvanchal or Bundelkhand, or working in agri-tech, sustainability, renewable energy and similar areas.'
 
 // Prayasee cohorts (DST NIDHI PRAYAS grantees) from glbcri.org/Prayasee-2022-23.php and Prayasee-2023-24.php.
 export const prayasees = [

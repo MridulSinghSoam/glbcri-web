@@ -96,7 +96,7 @@ export function Events() {
 export function EventDetail() {
   const { slug } = useParams()
   const e = getEvent(slug)
-  useSeo(e?.title || 'Event', e?.summary)
+  useSeo(e?.title || 'Event', e?.summary, { noindex: !e })
   if (!e) {
     return (
       <section className="container-x section text-center">
