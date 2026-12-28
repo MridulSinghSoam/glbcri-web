@@ -16,7 +16,15 @@ export const team = [
   { name: 'Mr. Love Kumar Sharma', role: 'Professional Assistant', handles: 'General enquiries', topic: 'General enquiry', email: 'oa.glbcri@glbitm.ac.in', photo: '/images/glbcri/team-love.jpg', linkedin: '' },
 ]
 
-export const contactPerson = team[0]
+export let contactPerson = team[0]
+
+// Used by lib/cms.js: swaps in the team saved in the admin panel.
+export function setTeam(people) {
+  const shown = people.filter((m) => m.published !== false)
+  leadership.splice(0, leadership.length, ...shown.filter((m) => m.group === 'leadership'))
+  team.splice(0, team.length, ...shown.filter((m) => m.group !== 'leadership'))
+  contactPerson = team[0] || leadership[0] || contactPerson
+}
 
 // Lab copy is rewritten: on the current site the IDEA Lab text repeats the NVIDIA Lab text.
 export const facilities = [

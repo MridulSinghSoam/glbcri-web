@@ -696,7 +696,7 @@ function Team() {
     ['lab-ev.jpg', 'EV Centre of Excellence'],
     ['lab-ios.jpg', 'iOS Lab'],
   ]
-  const featured = mentors.filter((m) => ['Mr. Manveen Chadha', 'Mr. Ashish Kushwaha', 'Ms. Garima Ujjainia', 'Ms. Neha Misra'].includes(m.name))
+  const featured = mentors.filter((m) => m.featured).slice(0, 4)
   return (
     <section className="bg-cream">
       <div className="container-x section flex flex-col gap-16">
@@ -708,7 +708,7 @@ function Team() {
 
         {/* Leadership on top, core team below; compact cards so the team fits on about one screen. */}
         <div className="mx-auto flex w-full max-w-[820px] flex-col gap-10">
-          <div className="flex flex-col gap-4">
+          {leadership.length > 0 && <div className="flex flex-col gap-4">
             <h3 className="text-center text-xs font-bold uppercase tracking-[0.14em] text-gold-700">Leadership</h3>
             <div className="mx-auto grid w-full grid-cols-2 gap-4 sm:max-w-[400px]">
               {leadership.map((m, i) => (
@@ -721,7 +721,7 @@ function Team() {
                 </figure>
               ))}
             </div>
-          </div>
+          </div>}
 
           <div className="flex flex-col gap-4">
             <div className="flex flex-col items-center gap-0.5 text-center">
@@ -739,7 +739,7 @@ function Team() {
                     </figcaption>
                   </figure>
                   {m.handles && (
-                    <Link to={`/contact?topic=${encodeURIComponent(m.topic)}`} className="group flex min-h-[44px] items-center justify-between gap-1.5 rounded-full bg-gold-800 py-1.5 pl-3.5 pr-1.5 text-left text-white transition hover:bg-gold-900">
+                    <Link to={`/contact?topic=${encodeURIComponent(m.topic || m.handles)}`} className="group flex min-h-[44px] items-center justify-between gap-1.5 rounded-full bg-gold-800 py-1.5 pl-3.5 pr-1.5 text-left text-white transition hover:bg-gold-900">
                       <span className="flex min-w-0 flex-col leading-tight">
                         <span className="text-[9px] font-semibold uppercase tracking-[0.08em] text-gold-300">Ask about</span>
                         <span className="truncate text-[12px] font-bold leading-tight">{m.handles}</span>
@@ -778,7 +778,7 @@ function Team() {
               <div key={m.name} className="flex flex-col gap-1.5 rounded-[18px] border border-[#eee5dc] bg-white p-5">
                 <span className="text-xs font-bold uppercase tracking-[0.06em] text-gold-700">{m.org}</span>
                 <strong className="text-[17px]">{m.name.replace(/^(Mr\.|Ms\.)\s*/, '')}</strong>
-                <span className="text-sm text-ink-soft">{m.role} · {m.tags[0]}</span>
+                <span className="text-sm text-ink-soft">{[m.role, m.tags[0]].filter(Boolean).join(' · ')}</span>
               </div>
             ))}
           </div>

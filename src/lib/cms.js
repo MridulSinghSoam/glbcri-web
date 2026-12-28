@@ -14,6 +14,7 @@
 import { events } from '../data/events'
 import { albums, newsletters, setPress } from '../data/media'
 import { mentors } from '../data/programs'
+import { setTeam } from '../data/team'
 import { startups as stories, testimonials } from '../data/startups'
 import { portfolio } from '../data/portfolio'
 import { site, stats, ipStats } from '../data/site'
@@ -34,6 +35,13 @@ let lastJson = ''
 const strip = ({ updatedAt, order, ...rest }) => rest
 const replaceAll = (target, rows) => target.splice(0, target.length, ...rows)
 
+// "Monday – Friday: 9:00 AM – 5:00 PM · Saturday – Sunday: Closed" → one line per part.
+const parseHours = (text) =>
+  text.split('·').map((p) => p.trim()).filter(Boolean).map((p) => {
+    const m = p.match(/^(.*?)[:,]\s+(.*)$/)
+    return m ? { days: m[1], time: m[2] } : { days: 'Open', time: p }
+  })
+
 function apply(byCollection) {
   const c = (k) => (byCollection[k] || []).slice().sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
 
@@ -53,10 +61,8 @@ function apply(byCollection) {
     }
     setPress(groups)
   }
-  // Team comes from src/data/team.js (GLBCRI_Leadership_and_Team-v3.xlsx, 17 Dec 2026). The admin
-  // panel's saved team list is out of date, so it is not applied. To manage the team from the admin
-  // panel again, update the list there and restore:
-  //   if (c('team').length) replaceAll(team, c('team').map(strip))
+  // Rows without a group are from the old list (before Leadership / Core team existed): keep the built-in team then.
+  if (c('team').some((m) => m.group)) setTeam(c('team').map(strip))
   if (c('mentors').length) replaceAll(mentors, c('mentors').map((m) => ({ ...strip(m), tags: m.tags || [] })))
   if (c('startups').length) {
     replaceAll(portfolio, c('startups').map((s) => ({ ...strip(s), founders: s.founders || [] })).sort((a, b) => a.name.localeCompare(b.name)))
@@ -76,6 +82,7 @@ function apply(byCollection) {
     }
     if (s.email) site.email = s.email
     if (s.addressLines?.length) site.address.lines = s.addressLines
+    if (s.officeHours) site.officeHours = parseHours(s.officeHours)
     if (s.applyMode) site.applyMode = s.applyMode
     if (s.incubexaUrl) site.incubexaUrl = s.incubexaUrl
     // An email link here would skip the form, so requests would never reach the admin inbox.
