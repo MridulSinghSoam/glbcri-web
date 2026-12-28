@@ -78,7 +78,8 @@ function apply(byCollection) {
     if (s.addressLines?.length) site.address.lines = s.addressLines
     if (s.applyMode) site.applyMode = s.applyMode
     if (s.incubexaUrl) site.incubexaUrl = s.incubexaUrl
-    if (s.bookingUrl) site.bookingUrl = s.bookingUrl
+    // An email link here would skip the form, so requests would never reach the admin inbox.
+    if (s.bookingUrl && !s.bookingUrl.startsWith('mailto:')) site.bookingUrl = s.bookingUrl
     if (s.instagram) site.social.instagram.url = s.instagram
     if (s.linkedin) site.social.linkedin = s.linkedin
     if (s.youtube) site.social.youtube = s.youtube

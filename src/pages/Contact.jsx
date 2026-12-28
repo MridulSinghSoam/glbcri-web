@@ -6,7 +6,7 @@ import { site } from '../data/site'
 import { submitContact } from '../lib/api'
 import { useSeo } from '../lib/useSeo'
 
-const interests = ['Incubation', 'DST NIDHI PRAYAS', 'Startup India', 'MSME', 'IPR & E-Cell', 'Funding', 'Mentorship', 'Events', 'Partnership', 'Media', 'General enquiry', 'Other']
+const interests = ['15-min call', 'Incubation', 'DST NIDHI PRAYAS', 'Startup India', 'MSME', 'IPR & E-Cell', 'Funding', 'Mentorship', 'Events', 'Partnership', 'Media', 'General enquiry', 'Other']
 
 export default function Contact() {
   useSeo('Contact', 'Contact GLBCRI, GL Bajaj Centre for Research and Incubation, Knowledge Park III, Greater Noida.')
@@ -33,7 +33,7 @@ export default function Contact() {
       </PageHero>
 
       <section className="container-x section grid gap-8 lg:grid-cols-[1.5fr_1fr]">
-        <div className="card p-6 sm:p-8">
+        <div id="message-form" className="card scroll-mt-28 p-6 sm:p-8">
           <h2 className="text-xl font-bold">Send us a message</h2>
           <p className="mt-1 text-sm text-ink-soft">We reply within 2 working days.</p>
           {state === 'sent' ? (

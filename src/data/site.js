@@ -26,7 +26,8 @@ export const site = {
     { days: 'Saturday – Sunday', time: 'Closed' },
   ],
   // CONFIRM: a Calendly / Google Calendar booking link for the 15-min call.
-  bookingUrl: 'mailto:oa.glbcri@glbitm.ac.in?subject=Book%20a%2015-min%20call',
+  // Opens the contact form (saved in the admin inbox), not the visitor's email app.
+  bookingUrl: '/contact?topic=15-min%20call#message-form',
   replyPromise: '7 working days', // CONFIRM
 
   // How "Apply" works:
