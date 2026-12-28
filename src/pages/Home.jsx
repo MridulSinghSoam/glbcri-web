@@ -306,7 +306,8 @@ function EventShowcase() {
                         aria-current={on}
                         className={`relative block aspect-[16/10] h-full w-full overflow-hidden rounded-2xl border-[3px] transition lg:aspect-auto lg:min-h-[86px] ${on ? 'border-gold-500 shadow-lift' : 'border-white opacity-70 hover:opacity-100'}`}
                       >
-                        <SlideImage e={e} thumb />
+                        {/* absolute, so a square or tall photo can't stretch the column */}
+                        <span className="absolute inset-0"><SlideImage e={e} thumb /></span>
                       </button>
                     </li>
                   )
