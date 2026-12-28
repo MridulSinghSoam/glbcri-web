@@ -8,7 +8,8 @@ import { mentors } from '../data/programs'
 import { startupLogos, startups, testimonials } from '../data/startups'
 import { portfolio } from '../data/portfolio'
 import { leadership, team } from '../data/team'
-import { dateParts, formatDate, getPast, getUpcoming, isToday, toDate } from '../lib/events'
+import { dateParts, formatDate, getPast, getUpcoming, isToday, isUpcoming, toDate } from '../lib/events'
+import { slides as adminSlides } from '../lib/cms'
 import { useSeo } from '../lib/useSeo'
 
 const IMG = '/images/glbcri/'
@@ -183,13 +184,20 @@ function Hero() {
 
 /* 2 · LATEST AT GLBCRI: an event showcase in the style of the Startup India home page.
    Big banner on the left, thumbnails on the right, arrows + counter, and a stats bar under it.
-   Slides: upcoming events first (soonest first), then the most recent past ones. */
+   Slides: the ones added in the admin panel, then events set to “Always show”, then upcoming
+   events (soonest first) and the most recent past ones, up to 6. */
 const SLIDE_MS = 5000
 
 function showcaseSlides() {
-  const hasImg = (e) => e.image
-  return [...getUpcoming().filter(hasImg), ...getPast().filter(hasImg)].slice(0, 6)
+  const usable = [...getUpcoming(), ...getPast()].filter((e) => e.image && e.latest !== 'hide')
+  const chosen = [
+    ...adminSlides.map((s) => ({ ...s, key: `slide-${s.id}`, custom: true, venue: s.text, href: s.link })),
+    ...usable.filter((e) => e.latest === 'pin').map(eventSlide),
+  ]
+  const auto = usable.filter((e) => e.latest !== 'pin').map(eventSlide)
+  return [...chosen, ...auto].slice(0, Math.max(6, chosen.length))
 }
+const eventSlide = (e) => ({ ...e, key: e.slug, href: `/events/${e.slug}`, upcoming: isUpcoming(e) })
 
 function SlideImage({ e, eager = false, thumb = false }) {
   if (e.heroFit === 'contain') {
@@ -218,8 +226,10 @@ function EventShowcase() {
 
   if (!n) return null
   const cur = slides[i]
-  const upcoming = getUpcoming().includes(cur)
-  const label = isToday(cur) ? 'Happening today' : upcoming ? 'Up next' : 'Latest'
+  const upcoming = cur.upcoming
+  const today = !cur.custom && isToday(cur)
+  const label = cur.custom ? cur.label || 'Latest' : today ? 'Happening today' : upcoming ? 'Up next' : 'Latest'
+  const moreClass = 'inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-gold-300 px-5 py-2.5 text-sm font-bold text-gold-950 shadow-lift transition hover:bg-gold-400'
   const go = (d) => setI((x) => (x + d + n) % n)
   // the thumbnail column shows 4 at a time and follows the active slide
   const start = Math.min(Math.max(0, i - 1), Math.max(0, n - 4))
@@ -257,7 +267,7 @@ function EventShowcase() {
           <div className="relative overflow-hidden rounded-[22px] bg-gold-900 shadow-[0_24px_50px_-28px_rgba(81,53,41,.6)]">
             <div className="relative aspect-[16/10] sm:aspect-[16/8]">
             {slides.map((e, k) => (
-              <div key={e.slug} aria-hidden={k !== i} className={`absolute inset-0 transition-opacity duration-700 ${k === i ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
+              <div key={e.key} aria-hidden={k !== i} className={`absolute inset-0 transition-opacity duration-700 ${k === i ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
                 <SlideImage e={e} eager={k === 0} />
               </div>
             ))}
@@ -267,15 +277,15 @@ function EventShowcase() {
             <div className="flex flex-col gap-3 p-5 text-white sm:absolute sm:inset-x-0 sm:bottom-0 sm:flex-row sm:items-end sm:justify-between sm:p-7" aria-live={paused ? 'polite' : 'off'}>
               <div className="min-w-0">
                 <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] ${upcoming ? 'bg-gold-300 text-gold-950' : 'bg-white/20 text-white backdrop-blur'}`}>
-                  {isToday(cur) && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-red-500" />}
-                  {label} · {formatDate(cur.date)}
+                  {today && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-red-500" />}
+                  {label}{cur.date && ` · ${formatDate(cur.date)}`}
                 </span>
                 <h3 className="mt-2 text-2xl font-extrabold leading-tight sm:text-[32px]">{cur.title}</h3>
                 {cur.venue && <p className="mt-1 truncate text-sm text-white/80">{cur.venue}</p>}
               </div>
-              <Link to={`/events/${cur.slug}`} className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-gold-300 px-5 py-2.5 text-sm font-bold text-gold-950 shadow-lift transition hover:bg-gold-400">
-                Know more <Icon name="arrow" className="h-4 w-4" />
-              </Link>
+              {cur.href && (/^\/(?!\/)/.test(cur.href)
+                ? <Link to={cur.href} className={moreClass}>Know more <Icon name="arrow" className="h-4 w-4" /></Link>
+                : <a href={cur.href} target="_blank" rel="noreferrer" className={moreClass}>Know more <Icon name="arrow" className="h-4 w-4" /></a>)}
             </div>
           </div>
 
@@ -288,7 +298,7 @@ function EventShowcase() {
                   // the 4 thumbnails around the active slide: a row on phones, a column on desktop
                   const inColumn = thumbs.includes(e)
                   return (
-                    <li key={e.slug} className={`min-w-0 lg:flex-1 ${inColumn ? '' : 'hidden'}`}>
+                    <li key={e.key} className={`min-w-0 lg:flex-1 ${inColumn ? '' : 'hidden'}`}>
                       <button
                         type="button"
                         onClick={() => setI(k)}

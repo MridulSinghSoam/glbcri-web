@@ -29,6 +29,9 @@ export const headers = { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE
 // News posts from the admin panel (the site had none before). One can be pinned to the announcement bar.
 export const news = []
 
+// Slides added in the admin panel for the home page's “Latest at GLBCRI” slideshow.
+export const slides = []
+
 const CACHE = 'glbcri:cms:v2'
 let lastJson = ''
 
@@ -70,6 +73,7 @@ function apply(byCollection) {
   }
   if (c('stories').length) replaceAll(stories, c('stories').map(strip))
   if (c('testimonials').length) replaceAll(testimonials, c('testimonials').map(strip))
+  replaceAll(slides, c('slides').filter((s) => s.published !== false && s.image).map(strip))
   replaceAll(news, c('news').filter((n) => n.published !== false).map(strip).sort((a, b) => String(b.date).localeCompare(String(a.date))))
 
   const s = (byCollection.settings || [])[0]
