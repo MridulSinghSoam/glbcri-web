@@ -133,6 +133,17 @@ function writeCache(json) {
   }
 }
 
+// At build time (scripts/prerender.js): put the published content into the ready-made HTML pages.
+export async function loadForBuild() {
+  if (!cmsEnabled) return false
+  try {
+    apply(await fetchAll(15000))
+    return true
+  } catch {
+    return false
+  }
+}
+
 // Call once before rendering. Resolves quickly; never throws.
 export async function hydrate() {
   if (!cmsEnabled) return

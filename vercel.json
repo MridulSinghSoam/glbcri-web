@@ -1,3 +1,135 @@
 {
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
+  "redirects": [
+    {
+      "source": "/index.php",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/Participation.php",
+      "destination": "/events/gallery",
+      "permanent": true
+    },
+    {
+      "source": "/Organized-Programs.php",
+      "destination": "/events/gallery",
+      "permanent": true
+    },
+    {
+      "source": "/Newsletters.php",
+      "destination": "/events/newsletters",
+      "permanent": true
+    },
+    {
+      "source": "/Media.php",
+      "destination": "/events/press",
+      "permanent": true
+    },
+    {
+      "source": "/vision-mission.php",
+      "destination": "/about/vision-mission",
+      "permanent": true
+    },
+    {
+      "source": "/Directors.php",
+      "destination": "/about/directors",
+      "permanent": true
+    },
+    {
+      "source": "/Mou.php",
+      "destination": "/about/mous",
+      "permanent": true
+    },
+    {
+      "source": "/About-IIC.php",
+      "destination": "/iic",
+      "permanent": true
+    },
+    {
+      "source": "/Achievements.php",
+      "destination": "/iic/achievements",
+      "permanent": true
+    },
+    {
+      "source": "/Faculty-Members.php",
+      "destination": "/iic/members",
+      "permanent": true
+    },
+    {
+      "source": "/Student-Members.php",
+      "destination": "/iic/members#students",
+      "permanent": true
+    },
+    {
+      "source": "/Innovation-Ambassadors.php",
+      "destination": "/iic/innovation-ambassadors",
+      "permanent": true
+    },
+    {
+      "source": "/Yukti.php",
+      "destination": "/iic/yukti",
+      "permanent": true
+    },
+    {
+      "source": "/Submit-IIC-Report.php",
+      "destination": "/iic/submit-report",
+      "permanent": true
+    },
+    {
+      "source": "/E-cell.php",
+      "destination": "/e-cell",
+      "permanent": true
+    },
+    {
+      "source": "/Udyami-Cell.php",
+      "destination": "/e-cell#udyami",
+      "permanent": true
+    },
+    {
+      "source": "/udyami-cell-events.php",
+      "destination": "/e-cell#udyami",
+      "permanent": true
+    },
+    {
+      "source": "/About-us.php",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/Contact-Us.php",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/Focus-Sector.php",
+      "destination": "/programs#focus-sectors",
+      "permanent": true
+    },
+    {
+      "source": "/Incubation-Policies.php",
+      "destination": "/programs#policies",
+      "permanent": true
+    },
+    {
+      "source": "/Prayasee-2022-23.php",
+      "destination": "/funding#prayasee-2022-23",
+      "permanent": true
+    },
+    {
+      "source": "/Prayasee-2023-24.php",
+      "destination": "/funding#prayasee-2023-24",
+      "permanent": true
+    },
+    {
+      "source": "/Students-Entrepreneurs.php",
+      "destination": "/startups#student-entrepreneurs",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/app.html"
+    }
+  ]
 }
