@@ -63,15 +63,28 @@ export const testimonials = [
   },
 ]
 
-// Alumni founders from glbcri.org/Students-Entrepreneurs.php
+// Alumni founders from glbcri.org/Students-Entrepreneurs.php (read 6 Dec 2026).
 export const alumniFounders = [
-  { name: 'Alok Tripathi', company: 'EV Minda', role: 'Co-Founder' },
-  { name: 'Saurabh Sarkar', company: 'Carbonara, Seattle', role: 'Co-Founder & CTO' },
-  { name: 'Kajal Srivastava', company: 'Nadipulse Diagnostics', role: 'Founder' },
-  { name: 'Nikky Kumar Jha', company: 'SaptKrishi Scientific', role: 'Co-Founder' },
-  { name: 'Arjun Kapoor', company: 'Stockarea', role: 'Co-Founder & COO' },
-  { name: 'Hemant Katiyal', company: 'Dhangaurd, Dubai', role: 'Founder' },
-]
+  ['Saurabh Sarkar', 'Carbonara, Seattle, USA', 'Co-Founder & CTO'],
+  ['Garvit Bindal', 'Pinnaxis', 'Partner & Assoc. Director'],
+  ['Aayush Mehra', 'Eezylife Systems', 'Director'],
+  ['Hemant Katiyal', 'Dhangaurd, Dubai', 'Founder'],
+  ['Vinay Chaturvedi', 'Dazeworks', 'Co-Founder'],
+  ['Arpit Varshney', 'SIA Manufacturing', 'Director'],
+  ['Kajal Srivastava', 'Nadipulse Diagnostics', 'Founder'],
+  ['Alok Tripathi', 'EV Minda Pvt Ltd', 'Co-Founder'],
+  ['Nikky Kumar Jha', 'SaptKrishi Scientific Pvt', 'Co-Founder'],
+  ['Arjun Kapoor', 'Stockarea', 'Co-Founder & COO'],
+  ['Nilesh Mishra', 'Ratnaveena Productions Pvt Ltd', 'Director'],
+  ['Nayab', 'Naturagro Harvest Pvt Ltd', 'Director'],
+  ['Harpreet', 'View Thru Clothbuddy LLP', 'Director'],
+  ['Garvit Singh Rana', 'Digimoga Reinnovations LLP', 'Director'],
+  ['Guneet Sharma', 'Anantakarma Technologies Pvt Ltd', 'Director'],
+  ['Praveen', 'Dream Provider Pvt Ltd', 'Director'],
+  ['Awadhesh Chaudhary', 'Dream Provider Pvt Ltd', 'Director'],
+  ['Pawan K Gupta', 'Zielony Air Purifier And Conditioner Pvt Ltd', 'Director'],
+  ['Priyansh Mishra', 'KPB Supports Solutions Pvt Ltd', 'Director'],
+].map(([name, company, role]) => ({ name, company, role }))
 
 // Logos from the "Our Incubatee Startups" strip on glbcri.org (names not labelled there).
 export const startupLogos = [

@@ -127,3 +127,22 @@ export const mentors = [
   { name: "Ms. Sugandh Gupta", role: "Research & Training Consultant, AI", org: "Global Infoventures", tags: ["AI", "IoT"] },
   { name: "Ms. Vandana Sharma", role: "Manager", org: "Innovation Hub", tags: ["Business & financial modelling"] },
 ].map((m) => ({ ...m, featured: featuredMentors.includes(m.name) }))
+
+// From glbcri.org/Focus-Sector.php.
+export const focusSectors = [
+  { icon: 'chip', name: 'Artificial Intelligence', body: 'Technologies that let computers perform advanced functions such as seeing, understanding language and making recommendations.' },
+  { icon: 'globe', name: 'Agriculture Technology', body: 'Technology in agriculture, horticulture and aquaculture that improves yield, efficiency and profitability.' },
+  { icon: 'network', name: 'Internet of Things (IoT)', body: 'Networks of devices — appliances, tools, machinery, household objects — that collect and exchange data over the internet.' },
+  { icon: 'users', name: 'Assistive Technology', body: 'Mobility devices, hardware, software and peripherals that help people with disabilities access computers and information.' },
+  { icon: 'cap', name: 'Education Technology', body: 'Hardware, software and educational theory and practice combined to make learning easier.' },
+  { icon: 'shield', name: 'Health Technology', body: 'Devices, medicines, procedures and systems that improve quality of life and solve health problems.' },
+  { icon: 'rocket', name: 'Drone Technology', body: 'Aerial vehicles flown by remote command or autonomous software.' },
+  { icon: 'desk', name: 'Blockchain', body: 'A database of linked blocks that allows transparent, tamper-evident information sharing within a business network.' },
+  { icon: 'bolt', name: 'Electric Vehicles', body: 'Vehicles that run on batteries with a high power-to-weight ratio and energy density.' },
+]
+
+// From glbcri.org/Incubation-Policies.php (the PDFs stay hosted on glbcri.org).
+export const policyDocs = [
+  { title: 'GLBITM Innovation and Startup Policy', note: 'PDF · 5.4 MB', href: 'https://glbcri.org/download/GLBITM-Innovation-and-Startup-Policy.pdf' },
+  { title: 'Uttar Pradesh Information Technology & Start-Up Policy', note: 'PDF · 394 KB', href: 'https://glbcri.org/download/UttarPradesh-Information-Technology-Start-UpPolicy.pdf' },
+]

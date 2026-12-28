@@ -7,7 +7,7 @@ import { ipStats, recognitionLogos, site, stats } from '../data/site'
 import { mentors } from '../data/programs'
 import { startupLogos, startups, testimonials } from '../data/startups'
 import { portfolio } from '../data/portfolio'
-import { team } from '../data/team'
+import { leadership, team } from '../data/team'
 import { dateParts, formatDate, getPast, getUpcoming, isToday, toDate } from '../lib/events'
 import { useSeo } from '../lib/useSeo'
 
@@ -26,93 +26,158 @@ const STAGES = [
   { id: 'raising', label: 'Raising money', program: 'Acceleration', why: 'Pitch training, investor meets and demo day.', cta: 'Get investor-ready', to: '/apply?program=acceleration' },
 ]
 
+// Layout follows the "Homepage hero" design: at 1360px+ everything sits on one
+// absolutely-positioned 1440×726 stage (the min-[1360px]: classes) (cards around the headline, campus photo with a
+// sun behind it, stage picker over the photo). Below that it stacks in reading order.
+function TrophyIcon({ className, stroke }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke={stroke} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z" />
+      <path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3" />
+    </svg>
+  )
+}
+
 function StagePicker() {
   const [picked, setPicked] = useState('mvp')
   const rec = STAGES.find((s) => s.id === picked)
   return (
-    <div className="flex flex-col gap-3.5 rounded-[20px] border border-[#eadfd3] bg-white p-5 shadow-[0_1px_2px_rgba(81,53,41,.06),0_20px_40px_-24px_rgba(81,53,41,.28)]">
-      <p id="stage-label" className="text-[13px] font-bold uppercase tracking-[0.08em] text-gold-700">Where is your startup today?</p>
-      <div role="radiogroup" aria-labelledby="stage-label" className="flex flex-wrap gap-2">
-        {STAGES.map((s) => (
-          <button
-            key={s.id}
-            type="button"
-            role="radio"
-            aria-checked={picked === s.id}
-            onClick={() => setPicked(s.id)}
-            className={`min-h-[44px] rounded-full border px-4 text-sm font-semibold transition ${picked === s.id ? 'border-gold-300 bg-gold-300 text-gold-950' : 'border-[#eadfd3] bg-white text-ink-soft hover:border-gold-400'}`}
-          >
-            {s.label}
-          </button>
-        ))}
+    <div className="order-4 flex flex-wrap items-center gap-4 rounded-[18px] border border-[#EFE3D3] bg-white px-5 py-3 shadow-[0_14px_36px_rgba(81,53,41,0.14)] min-[1360px]:absolute min-[1360px]:bottom-[54px] min-[1360px]:left-1/2 min-[1360px]:w-[1180px] min-[1360px]:max-w-[calc(100%-32px)] min-[1360px]:-translate-x-1/2">
+      <p id="stage-label" className="w-full text-[11px] font-bold uppercase leading-[1.4] tracking-[0.12em] text-[#8A5A2B] sm:w-[150px] sm:flex-none">Where is your startup today?</p>
+      <div role="radiogroup" aria-labelledby="stage-label" className="flex flex-[1_1_560px] flex-wrap gap-[7px]">
+        {STAGES.map((s) => {
+          const on = picked === s.id
+          return (
+            <button
+              key={s.id}
+              type="button"
+              role="radio"
+              aria-checked={on}
+              onClick={() => setPicked(s.id)}
+              className={`min-h-[36px] rounded-full border px-[13px] py-2 text-[13px] text-[#3B2419] transition ${on ? 'border-[#F6C945] bg-[#F6C945] font-bold' : 'border-[#E6D8C6] bg-white font-medium hover:border-[#D98B3A]'}`}
+            >
+              {s.label}
+            </button>
+          )
+        })}
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-dashed border-[#eadfd3] pt-3.5" aria-live="polite">
-        <div className="min-w-0 flex-[1_1_240px]">
-          <p className="text-[15px] font-bold">{rec.program}</p>
-          <p className="text-sm text-ink-soft">{rec.why}</p>
-        </div>
-        <Link to={rec.to} className="btn whitespace-nowrap bg-gold-800 font-bold text-white hover:bg-gold-900">
-          {rec.cta} <Icon name="arrow" className="h-4 w-4" />
+      <div className="flex min-w-0 flex-[0_1_auto] items-center border-t border-dashed border-[#EADBC6] pt-3 sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0" aria-live="polite">
+        <Link aria-label={`${rec.cta} — ${rec.program}`} to={rec.to} className="inline-flex min-h-[40px] items-center gap-2 whitespace-nowrap rounded-full bg-[#513529] px-5 py-2.5 text-[13.5px] font-semibold text-white transition hover:bg-[#3a241b] hover:text-white">
+          {rec.cta} <Icon name="arrow" className="h-3.5 w-3.5" />
         </Link>
       </div>
     </div>
   )
 }
 
+const cardBase = 'rounded-2xl border border-[#EFE3D3] bg-white shadow-[0_12px_30px_rgba(81,53,41,0.12)]'
+const backedBy = ['DST NIDHI-PRAYAS', 'Ministry of MSME', 'UP Startup Policy', 'AKTU', 'GLBITM']
+
 function Hero() {
   return (
-    <section className="container-x">
-      <div className="flex flex-col gap-12 pb-8 pt-6 lg:flex-row lg:items-stretch lg:pt-8">
-        <div className="flex flex-1 flex-col justify-center gap-6 lg:py-6">
-          <Link to="/events/smart-india-hackathon-2025" className="inline-flex items-center gap-2 self-start rounded-full bg-[#fbf3e4] py-1.5 pl-1.5 pr-3 text-[13px] font-semibold text-gold-800">
-            <span className="rounded-full bg-gold-800 px-2.5 py-1 text-[11px] font-bold text-gold-300">Hosted</span>
-            Smart India Hackathon 2025 Grand Finale
-            <Icon name="arrow" className="h-3.5 w-3.5" />
-          </Link>
-          <h1 className="text-[44px] font-extrabold leading-none sm:text-6xl xl:text-[68px]">
+    <div className="bg-[#FFFCF7] text-[#513529]">
+      <section className="relative mx-auto flex max-w-[1440px] flex-col gap-4 overflow-hidden px-4 pb-6 pt-6 min-[1360px]:block min-[1360px]:h-[726px] min-[1360px]:p-0">
+        {/* sun + orbit decorations (desktop stage only) */}
+        <div aria-hidden="true" className="absolute bottom-[150px] left-1/2 hidden h-[330px] w-[760px] -translate-x-1/2 rounded-t-[380px] bg-[#FCEFC7] min-[1360px]:block" />
+        <svg aria-hidden="true" viewBox="0 0 1440 726" className="absolute inset-0 hidden h-full w-full min-[1360px]:block">
+          <ellipse cx="720" cy="470" rx="690" ry="150" transform="rotate(-4 720 470)" fill="none" stroke="#513529" strokeOpacity="0.2" strokeWidth="1.5" />
+          <path d="M800 420 C 860 360, 930 320, 1010 292" fill="none" stroke="#D98B3A" strokeWidth="2" strokeDasharray="3 8" strokeLinecap="round" />
+          <path d="M318 60 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#F6C945" />
+          <path d="M1122 300 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#D98B3A" fillOpacity="0.8" />
+          <circle cx="40" cy="520" r="5" fill="#D98B3A" />
+          <circle cx="1400" cy="430" r="5" fill="#F6C945" stroke="#513529" strokeWidth="1.5" />
+        </svg>
+
+        {/* campus */}
+        <div className="relative order-3 min-[1360px]:static">
+          <div aria-hidden="true" className="absolute bottom-[18%] left-1/2 h-[70%] w-[56%] -translate-x-1/2 rounded-t-full bg-[#FCEFC7] min-[1360px]:hidden" />
+          <img
+            src={IMG + 'campus-hero.webp'}
+            srcSet={`${IMG}campus-hero-1400.webp 1400w, ${IMG}campus-hero.webp 2760w`}
+            sizes="(min-width: 1360px) 1400px, 100vw"
+            width="2760"
+            height="762"
+            alt="G.L. Bajaj campus, Greater Noida"
+            fetchPriority="high"
+            className="hero-campus relative block h-auto w-full min-[1360px]:absolute min-[1360px]:bottom-[34px] min-[1360px]:left-1/2 min-[1360px]:w-[1400px] min-[1360px]:max-w-none min-[1360px]:-translate-x-1/2"
+          />
+        </div>
+
+        {/* headline */}
+        <div className="relative order-1 mx-auto flex max-w-[760px] flex-col items-center text-center min-[1360px]:pt-[64px]">
+          <h1 className="font-display text-[34px] font-extrabold leading-[1.04] tracking-[-0.035em] text-[#3B2419] min-[400px]:text-[40px] min-[1360px]:text-[50px]">
             Fueling the next generation of{' '}
-            <span className="relative whitespace-nowrap text-gold-800">
+            <span className="relative inline-block">
               entrepreneurs.
-              <svg aria-hidden="true" viewBox="0 0 300 20" preserveAspectRatio="none" className="absolute -bottom-2.5 left-0 h-4 w-full">
-                <path d="M4 14 C 80 4, 180 2, 296 10" fill="none" stroke="#d98c39" strokeWidth="6" strokeLinecap="round" />
+              <svg aria-hidden="true" viewBox="0 0 400 18" preserveAspectRatio="none" className="absolute -bottom-[9px] left-0 h-[11px] w-full">
+                <path d="M4 12 C 110 3, 260 3, 396 9" fill="none" stroke="#D98B3A" strokeWidth="5" strokeLinecap="round" />
               </svg>
             </span>
           </h1>
-          <p className="max-w-[520px] text-lg leading-relaxed text-ink-soft">
+          <p className="mt-4 max-w-[640px] text-base leading-normal text-[#5E463B] sm:text-[17px]">
             From a first idea to a funded company. Prototype grants up to ₹10 lakh, mentors who have built companies, and labs to build in, in Greater Noida.
           </p>
-          <StagePicker />
+          <div className="mt-[18px] flex flex-wrap justify-center gap-3">
+            <Link to="/apply" className="inline-flex min-h-[44px] items-center gap-2.5 rounded-full bg-[#513529] px-6 py-[13px] text-[15.5px] font-semibold text-white transition hover:bg-[#3a241b] hover:text-white">
+              Apply for incubation <Icon name="arrow" className="h-4 w-4" />
+            </Link>
+            <a href={site.bookingUrl} className="inline-flex min-h-[44px] items-center rounded-full border-[1.5px] border-[#513529] bg-white px-6 py-3 text-[15.5px] font-semibold text-[#513529] transition hover:bg-[#FCEFC7]">
+              Talk to our team
+            </a>
+          </div>
         </div>
 
-        <div className="relative min-h-[460px] flex-1 sm:min-h-[600px]">
-          <div aria-hidden="true" className="absolute -right-3 bottom-14 top-10 hidden w-4/5 rotate-3 overflow-hidden rounded-[28px] shadow-lift sm:block">
-            <Photo src={IMG + 'hero-hackathon.jpg'} alt="" className="h-full w-full object-cover object-[28%_center]" />
-          </div>
-          <div className="absolute bottom-8 left-0 right-0 top-4 overflow-hidden rounded-[28px] bg-gold-200 shadow-[0_30px_60px_-30px_rgba(81,53,41,.55)] sm:right-6">
-            <Photo src={IMG + 'hero-aktu-award.jpg'} alt="The GLBCRI team receiving the AKTU Leader Incubator Award 2026 at UP Startup Samvad, Lucknow" className="h-full w-full object-cover object-[52%_center]" loading="eager" />
-          </div>
-          <div className="absolute right-0 top-0 flex items-center gap-3 rounded-[18px] bg-white px-4 py-3.5 shadow-lift">
-            <span className="grid h-11 w-11 place-items-center rounded-xl bg-gold-300 text-gold-800"><Icon name="rupee" className="h-[22px] w-[22px]" strokeWidth={2} /></span>
+        {/* rocket */}
+        <div aria-hidden="true" className="hero-rocket absolute left-[1000px] top-[236px] hidden h-[66px] w-[66px] min-[1360px]:block">
+          <svg viewBox="0 0 64 64" width="66" height="66">
+            <path d="M32 4c9 7 13 18 12 32H20C19 22 23 11 32 4z" fill="#FFFFFF" stroke="#513529" strokeWidth="2.4" strokeLinejoin="round" />
+            <circle cx="32" cy="22" r="5" fill="#F6C945" stroke="#513529" strokeWidth="2.4" />
+            <path d="M20 30l-8 9v6l9-4M44 30l8 9v6l-9-4" fill="#D98B3A" stroke="#513529" strokeWidth="2.4" strokeLinejoin="round" />
+            <path d="M26 36v5h12v-5" fill="none" stroke="#513529" strokeWidth="2.4" strokeLinejoin="round" />
+            <path d="M28 43c0 6 4 11 4 15 0-4 4-9 4-15z" fill="#F6C945" stroke="#D98B3A" strokeWidth="2" strokeLinejoin="round" />
+          </svg>
+        </div>
+
+        {/* floating cards: a grid on small screens, scattered around the headline on the desktop stage */}
+        <div className="order-2 grid gap-3 sm:grid-cols-2 min-[1360px]:contents">
+          <Link to="/events/aktu-leader-incubator-award-2026" className={`${cardBase} flex items-center gap-[11px] p-3 text-[#513529] hover:text-[#513529] min-[1360px]:absolute min-[1360px]:left-7 min-[1360px]:top-[30px] min-[1360px]:w-[268px] min-[1360px]:-rotate-3`}>
+            <span className="grid h-[42px] w-[42px] flex-none place-items-center rounded-xl bg-[#513529]"><TrophyIcon className="h-5 w-5" stroke="#F6C945" /></span>
             <span className="flex flex-col">
-              <strong className="font-display text-[22px] font-extrabold">Up to ₹10 L</strong>
-              <span className="text-xs text-ink-soft">Prototype grant · DST NIDHI PRAYAS</span>
-            </span>
-          </div>
-          <Link to="/events/aktu-leader-incubator-award-2026" className="absolute bottom-0 left-3 flex max-w-[360px] items-center gap-3.5 rounded-[18px] bg-white px-4 py-3.5 shadow-lift sm:left-6">
-            <span className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-[14px] bg-gold-800 text-gold-300"><Icon name="trophy" className="h-[26px] w-[26px]" strokeWidth={1.9} /></span>
-            <span className="flex flex-col">
-              <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-gold-600">Winner · 10 Sep 2026</span>
-              <strong className="text-[15px]">AKTU Leader Incubator Award 2026</strong>
-              <span className="text-xs text-ink-soft">UP Startup Samvad, Lucknow</span>
+              <span className="text-[10.5px] font-bold tracking-[0.1em] text-[#8A5A2B]">WINNER · 10 SEP 2026</span>
+              <strong className="mt-px font-display text-sm font-bold leading-[1.3]">AKTU Leader Incubator Award 2026</strong>
+              <span className="mt-px text-[11.5px] text-[#6B5146]">UP Startup Samvad, Lucknow</span>
             </span>
           </Link>
-          <div className="absolute bottom-[76px] right-10 hidden flex-col rounded-2xl bg-gold-800 px-[18px] py-3.5 text-white shadow-lift sm:flex">
-            <strong className="font-display text-[30px] font-extrabold leading-none text-gold-300">{portfolio.length}</strong>
-            <span className="text-xs text-[#f1e3d6]">startups incubated</span>
-          </div>
+          <Link to="/startups" className="rounded-2xl bg-[#513529] px-[15px] py-3 text-white shadow-[0_12px_30px_rgba(81,53,41,0.22)] hover:text-white min-[1360px]:absolute min-[1360px]:left-16 min-[1360px]:top-[158px] min-[1360px]:w-[180px] min-[1360px]:rotate-3">
+            <span className="flex items-center justify-between">
+              <span className="font-display text-[34px] font-extrabold leading-none text-[#F6C945]">{portfolio.length}</span>
+              <svg viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="#F6C945" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 17l6-6 4 4 6-7" /><path d="M15 8h5v5" /></svg>
+            </span>
+            <span className="mt-[5px] block text-[13px] text-[#F3E7DA]">startups incubated</span>
+          </Link>
+          <Link to="/funding" className={`${cardBase} block px-3.5 py-3 text-[#513529] hover:text-[#513529] min-[1360px]:absolute min-[1360px]:right-7 min-[1360px]:top-[30px] min-[1360px]:w-[268px] min-[1360px]:rotate-3`}>
+            <span className="flex items-center gap-[11px]">
+              <span className="grid h-10 w-10 flex-none place-items-center rounded-[11px] bg-[#F6C945] font-display text-[19px] font-extrabold text-[#3B2419]">₹</span>
+              <span className="flex flex-col">
+                <span className="text-[11.5px] text-[#6B5146]">Prototype grants</span>
+                <strong className="font-display text-xl font-extrabold tracking-[-0.02em] text-[#3B2419]">up to ₹10 lakh</strong>
+              </span>
+            </span>
+            <span className="mt-2 flex justify-between border-t border-[#F1E8DC] pt-2 text-xs text-[#5E463B]">
+              <span>UP seed capital</span><span className="font-semibold text-[#3B2419]">up to ₹7.5 lakh</span>
+            </span>
+          </Link>
         </div>
-      </div>
-    </section>
+
+        <StagePicker />
+
+        {/* backed by */}
+        <div className="order-5 flex flex-wrap items-center justify-center gap-x-[26px] gap-y-2 pt-1 min-[1360px]:absolute min-[1360px]:bottom-3 min-[1360px]:left-0 min-[1360px]:right-0 min-[1360px]:pt-0">
+          <span className="w-full text-center text-[11px] font-bold tracking-[0.12em] text-[#8A5A2B] sm:w-auto">BACKED &amp; RECOGNISED BY</span>
+          {backedBy.map((b) => <span key={b} className="font-display text-[15px] font-extrabold text-[#6B5146]">{b}</span>)}
+        </div>
+      </section>
+    </div>
   )
 }
 
@@ -217,13 +282,13 @@ function EventShowcase() {
           {/* thumbnails + controls */}
           {n > 1 && (
             <div className="flex min-w-0 flex-col gap-3">
-              <ul className="flex gap-3 overflow-x-auto pb-1 [scrollbar-width:none] lg:flex-1 lg:flex-col lg:overflow-visible lg:pb-0">
+              <ul className="grid grid-cols-4 gap-2 sm:gap-3 lg:flex lg:flex-1 lg:flex-col">
                 {slides.map((e, k) => {
                   const on = k === i
-                  // phones: a scrolling row of all slides; desktop: a column of 4 that follows the active one
+                  // the 4 thumbnails around the active slide: a row on phones, a column on desktop
                   const inColumn = thumbs.includes(e)
                   return (
-                    <li key={e.slug} className={`w-[150px] shrink-0 lg:w-auto lg:flex-1 ${inColumn ? '' : 'lg:hidden'}`}>
+                    <li key={e.slug} className={`min-w-0 lg:flex-1 ${inColumn ? '' : 'hidden'}`}>
                       <button
                         type="button"
                         onClick={() => setI(k)}
@@ -479,16 +544,18 @@ function Startups() {
           ))}
         </div>
 
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2">
           {testimonials.map((t, i) => (
-            <figure key={t.name} className={`flex flex-col justify-between gap-6 rounded-3xl p-8 ${i === 0 ? 'bg-gold-800 text-white' : 'border border-[#eee5dc] bg-white'}`}>
-              <Icon name="quote" className={`h-[34px] w-[34px] ${i === 0 ? 'text-gold-300' : 'text-gold-500'}`} strokeWidth={2.2} />
-              <blockquote className="text-lg leading-relaxed">{t.quote}</blockquote>
-              <figcaption className="flex items-center gap-3">
-                <Initials name={t.name} className={`h-11 w-11 text-sm ${i === 0 ? '!bg-none !bg-gold-300 !text-gold-800' : '!bg-none !bg-gold-800 !text-gold-300'}`} />
-                <span className="flex flex-col">
-                  <strong className="text-[15px]">{t.name}</strong>
-                  <span className={`text-[13px] ${i === 0 ? 'text-[#f1e3d6]' : 'text-ink-soft'}`}>{t.role}</span>
+            <figure key={t.name} className={`flex flex-col justify-between gap-3 rounded-2xl p-5 ${i === 0 ? 'bg-gold-800 text-white' : 'border border-[#eee5dc] bg-white'}`}>
+              <blockquote className="flex gap-2.5 text-[14px] leading-relaxed">
+                <Icon name="quote" className={`h-5 w-5 shrink-0 ${i === 0 ? 'text-gold-300' : 'text-gold-500'}`} strokeWidth={2.2} />
+                <span>{t.quote}</span>
+              </blockquote>
+              <figcaption className="flex items-center gap-2.5 pl-[30px]">
+                <Initials name={t.name} className={`h-8 w-8 text-[11px] ${i === 0 ? '!bg-none !bg-gold-300 !text-gold-800' : '!bg-none !bg-gold-800 !text-gold-300'}`} />
+                <span className="flex flex-col leading-tight">
+                  <strong className="text-[13px]">{t.name}</strong>
+                  <span className={`text-[12px] ${i === 0 ? 'text-[#f1e3d6]' : 'text-ink-soft'}`}>{t.role}</span>
                 </span>
               </figcaption>
             </figure>
@@ -502,7 +569,7 @@ function Startups() {
 /* 5 · NEWS & EVENTS (tabs) ------------------------------------------------------------- */
 function EventCard({ e }) {
   return (
-    <Link to={`/events/${e.slug}`} className="relative h-[390px] w-[300px] shrink-0 snap-start overflow-hidden rounded-[22px] border-4 border-white/15 bg-[#6e3f22] text-white">
+    <Link to={`/events/${e.slug}`} className="relative h-[390px] w-full overflow-hidden rounded-[22px] border-4 border-white/15 bg-[#6e3f22] text-white">
       {e.image && <Photo src={e.image} alt={e.title} className="absolute inset-0 h-full w-full object-cover" />}
       <span aria-hidden="true" className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(43,26,18,.55) 0%, rgba(43,26,18,0) 30%, rgba(43,26,18,.15) 50%, rgba(43,26,18,.92) 100%)' }} />
       <span className="absolute left-5 top-5 flex items-center gap-2.5 text-[13px] font-medium">
@@ -567,8 +634,8 @@ function News() {
 
         {tab !== 'bydate' ? (
           cards.length ? (
-            <div className="relative flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-2 sm:px-12">
-              {cards.map((e) => <EventCard key={e.slug} e={e} />)}
+            <div className="relative grid gap-5 px-6 sm:grid-cols-2 sm:px-12 lg:grid-cols-3">
+              {cards.slice(0, 6).map((e) => <EventCard key={e.slug} e={e} />)}
             </div>
           ) : (
             <p className="relative px-6 text-center text-[#f1e3d6]">No upcoming events right now. Get alerts below and we'll tell you first.</p>
@@ -619,8 +686,10 @@ function News() {
 /* 6 · TEAM + LABS + MENTORS ------------------------------------------------------------ */
 const TILT = ['-rotate-3', 'rotate-2 sm:mt-6', '-rotate-[1.5deg]', 'rotate-3 sm:mt-6', '-rotate-2']
 
+// Names show without Mr./Ms. (Dr. stays).
+const displayName = (n) => n.replace(/^(Mr\.|Ms\.|Mrs\.|Shri|Smt\.)\s*/, '')
+
 function Team() {
-  const pm = team.find((m) => m.role === 'Program Manager') || team[0]
   const labs = [
     ['coworking.jpg', 'Co-working space'],
     ['lab-idea.jpg', 'IDEA Lab'],
@@ -637,42 +706,52 @@ function Team() {
           <p className="max-w-[560px] text-[17px] leading-relaxed text-ink-soft">A small team that reads every application and answers every founder personally.</p>
         </div>
 
-        <div className="grid grid-cols-2 gap-x-5 gap-y-8 px-1 sm:grid-cols-3 sm:gap-x-7 lg:grid-cols-5 lg:px-2">
-          {team.map((m, i) => (
-            <div key={m.name} className={`flex flex-col gap-3 ${i === team.length - 1 && team.length % 2 ? 'col-span-2 mx-auto w-1/2 sm:col-span-1 sm:mx-0 sm:w-auto' : ''}`}>
-              <figure className={`rounded-md bg-white p-3 pb-[18px] shadow-[0_2px_4px_rgba(81,53,41,.08),0_24px_40px_-24px_rgba(81,53,41,.4)] ${TILT[i % TILT.length]}`}>
-                <Photo src={m.photo} alt={m.name} className="aspect-[4/5] w-full rounded-[3px] object-cover object-top" fallback={<div className="grid aspect-[4/5] place-items-center bg-gold-100"><Initials name={m.name} /></div>} />
-                <figcaption className="flex flex-col gap-0.5 pt-3.5">
-                  <strong className="text-[15px] leading-snug">{m.name.replace(/^(Dr\.|Mr\.|Ms\.)\s*/, (t) => (t.startsWith('Dr') ? t : ''))}</strong>
-                  <span className="text-[13px] text-ink-soft">{m.role}</span>
-                </figcaption>
-              </figure>
-              {m.handles && (
-                <Link to={`/contact?topic=${encodeURIComponent(m.topic)}`} className="group flex min-h-[44px] items-center justify-between gap-2 rounded-full bg-gold-800 py-2 pl-4 pr-2 text-left text-white transition hover:bg-gold-900">
-                  <span className="flex min-w-0 flex-col leading-tight">
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-gold-300">Ask about</span>
-                    <span className="text-[12px] font-bold leading-tight sm:text-[13px]">{m.handles}</span>
-                  </span>
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gold-300 text-gold-900 transition group-hover:translate-x-0.5"><Icon name="arrow" className="h-3.5 w-3.5" /></span>
-                </Link>
-              )}
+        {/* Leadership on top, core team below; compact cards so the team fits on about one screen. */}
+        <div className="mx-auto flex w-full max-w-[820px] flex-col gap-10">
+          <div className="flex flex-col gap-4">
+            <h3 className="text-center text-xs font-bold uppercase tracking-[0.14em] text-gold-700">Leadership</h3>
+            <div className="mx-auto grid w-full grid-cols-2 gap-4 sm:max-w-[400px]">
+              {leadership.map((m, i) => (
+                <figure key={m.name} className={`rounded-md bg-white p-2 pb-3 shadow-[0_2px_4px_rgba(81,53,41,.08),0_24px_40px_-24px_rgba(81,53,41,.4)] ${TILT[i % TILT.length]}`}>
+                  <Photo src={m.photo} alt={m.name} className="aspect-[4/5] w-full rounded-[3px] object-cover object-top" fallback={<div className="grid aspect-[4/5] place-items-center bg-gold-100"><Initials name={m.name} /></div>} />
+                  <figcaption className="flex flex-col gap-0.5 px-0.5 pt-2.5">
+                    <strong className="text-[14px] leading-snug">{displayName(m.name)}</strong>
+                    <span className="text-[12px] leading-snug text-ink-soft">{m.role}</span>
+                  </figcaption>
+                </figure>
+              ))}
             </div>
-          ))}
-        </div>
+          </div>
 
-        <aside className="relative flex flex-col items-start gap-6 overflow-hidden rounded-[28px] bg-gold-900 px-7 py-8 text-white sm:flex-row sm:items-center sm:gap-8 sm:px-9">
-          <div aria-hidden="true" className="absolute -right-[120px] -top-[160px] h-[420px] w-[420px] rounded-full opacity-55" style={{ background: 'radial-gradient(circle, #fad157 0 18%, #d98c39 18% 40%, #a8602a 40% 62%, rgba(58,36,27,0) 62%)' }} />
-          <Photo src={pm.photo} alt={pm.name} className="relative h-28 w-28 rounded-full border-4 border-gold-300 object-cover object-top" fallback={<Initials name={pm.name} className="relative h-28 w-28 text-2xl" />} />
-          <div className="relative flex min-w-0 flex-1 flex-col gap-2">
-            <span className="text-xs font-bold uppercase tracking-[0.12em] text-gold-300">Not sure where you fit?</span>
-            <h3 className="text-[30px] font-extrabold leading-tight">Talk to {pm.name.replace(/^(Mr\.|Ms\.|Dr\.)\s*/, '').split(' ')[0]}, our {pm.role}</h3>
-            <p className="max-w-[560px] text-[15px] leading-relaxed text-[#f1e3d6]">A 15-minute call to find your program, funding route and next step. No pitch deck needed.</p>
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-col items-center gap-0.5 text-center">
+              <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-gold-700">Core team</h3>
+              <p className="text-[13px] text-ink-soft">Write to the person who handles your question.</p>
+            </div>
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+              {team.map((m, i) => (
+                <div key={m.name} className="flex flex-col gap-2.5">
+                  <figure className={`rounded-md bg-white p-2 pb-3 shadow-[0_2px_4px_rgba(81,53,41,.08),0_24px_40px_-24px_rgba(81,53,41,.4)] ${TILT[(i + 2) % TILT.length]}`}>
+                    <Photo src={m.photo} alt={m.name} className="aspect-[4/5] w-full rounded-[3px] object-cover object-top" fallback={<div className="grid aspect-[4/5] place-items-center bg-gold-100"><Initials name={m.name} /></div>} />
+                    <figcaption className="flex flex-col gap-0.5 px-0.5 pt-2.5">
+                      <strong className="text-[14px] leading-snug">{displayName(m.name)}</strong>
+                      <span className="text-[12px] leading-snug text-ink-soft">{m.role}</span>
+                    </figcaption>
+                  </figure>
+                  {m.handles && (
+                    <Link to={`/contact?topic=${encodeURIComponent(m.topic)}`} className="group flex min-h-[44px] items-center justify-between gap-1.5 rounded-full bg-gold-800 py-1.5 pl-3.5 pr-1.5 text-left text-white transition hover:bg-gold-900">
+                      <span className="flex min-w-0 flex-col leading-tight">
+                        <span className="text-[9px] font-semibold uppercase tracking-[0.08em] text-gold-300">Ask about</span>
+                        <span className="truncate text-[12px] font-bold leading-tight">{m.handles}</span>
+                      </span>
+                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gold-300 text-gold-900 transition group-hover:translate-x-0.5"><Icon name="arrow" className="h-3.5 w-3.5" /></span>
+                    </Link>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="relative flex w-full flex-col gap-2 sm:w-auto sm:min-w-[240px]">
-            <a href={site.bookingUrl} className="btn-primary">Book a 15-min call</a>
-            <a href={`mailto:${site.email}`} className="py-2.5 text-center text-sm font-semibold text-gold-300 hover:underline">or email {site.email}</a>
-          </div>
-        </aside>
+        </div>
 
         <div className="flex flex-col gap-5">
           <div className="flex flex-wrap items-end justify-between gap-4">

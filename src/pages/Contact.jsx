@@ -6,7 +6,7 @@ import { site } from '../data/site'
 import { submitContact } from '../lib/api'
 import { useSeo } from '../lib/useSeo'
 
-const interests = ['Incubation', 'DST NIDHI PRAYAS', 'Startup India', 'MSME', 'Funding', 'Mentorship', 'Events', 'Partnership', 'Media', 'General enquiry', 'Other']
+const interests = ['Incubation', 'DST NIDHI PRAYAS', 'Startup India', 'MSME', 'IPR & E-Cell', 'Funding', 'Mentorship', 'Events', 'Partnership', 'Media', 'General enquiry', 'Other']
 
 export default function Contact() {
   useSeo('Contact', 'Contact GLBCRI, GL Bajaj Centre for Research and Incubation, Knowledge Park III, Greater Noida.')
@@ -58,7 +58,7 @@ export default function Contact() {
               <div className="sm:col-span-2">
                 <Field label="Message" required><textarea className="input min-h-[140px]" required value={form.message} onChange={set('message')} placeholder="Tell us how we can help…" /></Field>
               </div>
-              {state === 'error' && <p className="text-sm text-red-600 sm:col-span-2">Something went wrong. Please email us at {site.email}.</p>}
+              {state === 'error' && <p role="alert" className="text-sm text-red-600 sm:col-span-2">Something went wrong. Please try again, or email us at <a href={`mailto:${site.email}`} className="font-semibold underline">{site.email}</a>.</p>}
               <button className="btn-primary sm:col-span-2" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Send message'}</button>
             </form>
           )}

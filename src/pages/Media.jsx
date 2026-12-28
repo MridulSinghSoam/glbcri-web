@@ -4,7 +4,7 @@ import Icon from '../components/Icon'
 import { Logo, PageHero, Photo } from '../components/ui'
 import { albums, albumTypes, featuredPhotos, latestPress, newsletters, pressCount, pressGroups } from '../data/media'
 import { getUpcoming } from '../lib/events'
-import { subscribe } from '../lib/api'
+import { SubscribeForm } from '../components/blocks'
 import { useSeo } from '../lib/useSeo'
 
 /* ───────────── Shared: the 4 tabs under "Events & Media" ───────────── */
@@ -20,7 +20,7 @@ export function MediaTabs() {
   ]
   return (
     <nav aria-label="Events and media" className="border-b border-ink/5 bg-cream">
-      <div className="container-x flex gap-1 overflow-x-auto py-3 [scrollbar-width:none]">
+      <div className="container-x flex flex-wrap gap-1 py-3">
         {tabs.map(([to, label, meta]) => (
           <NavLink
             key={to}
@@ -264,24 +264,7 @@ function NewsletterCover({ issue, big = false }) {
 }
 
 function SubscribeBox({ id = 'nl-email' }) {
-  const [email, setEmail] = useState('')
-  const [done, setDone] = useState(false)
-  if (done) return <p className="font-medium text-gold-700">Subscribed — the next issue comes straight to your inbox.</p>
-  return (
-    <form
-      onSubmit={async (e) => {
-        e.preventDefault()
-        if (!email) return
-        await subscribe(email, 'newsletter').catch(() => {})
-        setDone(true)
-      }}
-      className="flex w-full max-w-md gap-2"
-    >
-      <label htmlFor={id} className="sr-only">Email</label>
-      <input id={id} type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@startup.com" className="input" />
-      <button className="btn-primary shrink-0">Subscribe</button>
-    </form>
-  )
+  return <SubscribeForm list="newsletter" id={id} success="Subscribed — the next issue comes straight to your inbox." />
 }
 
 export function Newsletters() {

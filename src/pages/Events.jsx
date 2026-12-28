@@ -2,30 +2,14 @@ import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Icon from '../components/Icon'
 import { ApplyButton, Eyebrow, PageHero, Photo } from '../components/ui'
-import { Countdown, EventCard, InstagramFeed } from '../components/blocks'
+import { Countdown, EventCard, InstagramFeed, SubscribeForm } from '../components/blocks'
 import { eventTypes } from '../data/events'
 import { formatDate, getEvent, getPast, getUpcoming, isUpcoming } from '../lib/events'
-import { subscribe } from '../lib/api'
 import { useSeo } from '../lib/useSeo'
 import { MediaTabs } from './Media'
 
 function Subscribe() {
-  const [email, setEmail] = useState('')
-  const [done, setDone] = useState(false)
-  const submit = async (e) => {
-    e.preventDefault()
-    if (!email) return
-    await subscribe(email, 'events').catch(() => {})
-    setDone(true)
-  }
-  if (done) return <p className="text-sm font-medium text-gold-700">You’re on the list. We’ll email you before the next event.</p>
-  return (
-    <form onSubmit={submit} className="flex w-full max-w-md gap-2">
-      <label htmlFor="sub-email" className="sr-only">Email</label>
-      <input id="sub-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@startup.com" className="input" />
-      <button className="btn-primary shrink-0">Get alerts</button>
-    </form>
-  )
+  return <SubscribeForm list="events" id="sub-email" button="Get alerts" success="You’re on the list. We’ll email you before the next event." />
 }
 
 export function Events() {

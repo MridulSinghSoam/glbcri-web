@@ -1,13 +1,19 @@
 // Team as listed on glbcri.org/OurTeam.php (read 31 Oct 2026).
 // Add photo (/public/images/team/<file>), email and LinkedIn for each person.
 // `handles` = what founders should contact this person about (shown as the button under their photo on Home).
+// From GLBCRI_Leadership_and_Team-v3.xlsx (17 Dec 2026).
+export const leadership = [
+  { name: 'Mr. Pankaj Agarwal', role: 'Vice Chairman, GL Bajaj Group, and Director, GLBCRI', photo: '/images/glbcri/team-pankaj-agarwal.jpg' },
+  { name: 'Dr. S.P. Mishra', role: 'Advisor (Incubation and social entrepreneurship)', photo: '/images/glbcri/team-sp-mishra.jpg' },
+]
+
+// Core team. `handles` is the topic shown on each person's "Ask about" contact button.
 export const team = [
-  { name: 'Dr. P.S. Pandey', role: 'General Manager', handles: 'DST NIDHI PRAYAS', topic: 'DST NIDHI PRAYAS', email: 'glbcri@glbitm.ac.in', photo: '/images/glbcri/team-pandey.jpg', linkedin: '' },
   { name: 'Mr. Abhishek Pratap Gautam', role: 'Program Manager', handles: 'Startup India', topic: 'Startup India', email: '', photo: '/images/glbcri/team-abhishek.jpg', linkedin: '' },
-  { name: 'Mr. Akash Deep', role: 'Member & IIC Convenor', handles: 'MSME', topic: 'MSME', email: '', photo: '/images/glbcri/team-akash.jpg', linkedin: '' },
-  { name: 'Mr. Love Kumar Sharma', role: 'Professional Assistant', handles: 'General enquiries', topic: 'General enquiry', email: '', photo: '/images/glbcri/team-love.jpg', linkedin: '' },
-  // CONFIRM: full name and title (photo added 9 Nov 2026)
-  { name: 'Mr. Ashutosh', role: 'Events Coordinator', handles: 'Events', topic: 'Events', email: '', photo: '/images/glbcri/team-ashutosh.jpg', linkedin: '' },
+  { name: 'Mr. Akash Deep', role: 'Manager (IPR & E-Cell in-charge)', handles: 'IPR & E-Cell', topic: 'IPR & E-Cell', email: '', photo: '/images/glbcri/team-akash.jpg', linkedin: '' },
+  // The sheet lists "Ms. Ashutosh Kumar"; names are shown without titles on the site.
+  { name: 'Ashutosh Kumar', role: 'Assistant Manager', handles: 'Events', topic: 'Events', email: '', photo: '/images/glbcri/team-ashutosh.jpg', linkedin: '' },
+  { name: 'Mr. Love Kumar Sharma', role: 'Professional Assistant', handles: 'General enquiries', topic: 'General enquiry', email: 'oa.glbcri@glbitm.ac.in', photo: '/images/glbcri/team-love.jpg', linkedin: '' },
 ]
 
 export const contactPerson = team[0]
@@ -52,3 +58,35 @@ export const upPolicy = [
   { name: 'Event participation', amount: '₹50k / ₹1 L', note: 'Reimbursed for national / international events' },
 ]
 export const upPolicyBonus = '50% extra on sustenance and seed capital for startups founded by women, divyangjan, transgender persons or EWS founders, or based in Purvanchal / Bundelkhand.'
+
+// Prayasee cohorts (DST NIDHI PRAYAS grantees) from glbcri.org/Prayasee-2022-23.php and Prayasee-2023-24.php.
+export const prayasees = [
+  {
+    id: 'prayasee-2022-23',
+    year: '2022–23',
+    rows: [
+      ['Shakti Wearables', 'Srishti Sharma', 'PR004'],
+      ['Blendmest Technologies Pvt Ltd', 'Shivam Rajput', 'PR006'],
+      ['Automated Solar Panel Cleaning Robot', 'Naveen Kumar', 'PR001'],
+      ['Ezinore Pvt Ltd', 'Nirmal Kumar Yadav', 'PR002'],
+      ['Ayurveda based Stress Management Device', 'Rajni Khanna', 'PR003'],
+      ['A Comprehensive Automatic Monitoring', 'Devendra Singh', 'PR005'],
+      ['Chalbo India', 'Amit Patel', 'PR007'],
+      ['Dentishield Pro', 'Malvika Upadhya', 'PR008'],
+    ].map(([project, founder, n]) => ({ project, founder, id: `2022PC55/2022-2023/${n}` })),
+  },
+  {
+    id: 'prayasee-2023-24',
+    year: '2023–24',
+    rows: [
+      ['Ehydra', 'Harsh Ramesh Mourya', 'PR001'],
+      ['Eulerian Bots Pvt Ltd', 'Praveen Kumar Pandey', 'PR002'],
+      ['Adflix', 'Anannya Sharma', 'PR003'],
+      ['Exo-Arm', 'Jhilmil Agarwal', 'PR004'],
+      ['Windolar', 'Himanshu Rajput', 'PR005'],
+      ['Micro Retail Smart Cart', 'Ayush Mishra', 'PR006'],
+      ['Flowguard', 'Sandhya Srivastava', 'PR007'],
+      ['GAIA SPACE Private Limited', 'Sachin Srivastava', 'PR008'],
+    ].map(([project, founder, n]) => ({ project, founder, id: `2022PC55/2024-2025/${n}` })),
+  },
+]

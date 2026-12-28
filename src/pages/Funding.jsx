@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import Icon from '../components/Icon'
 import { ApplyButton, PageHero, Photo, SectionHeading } from '../components/ui'
-import { facilities, fundingRoutes, prayas, upPolicy, upPolicyBonus } from '../data/team'
+import { facilities, fundingRoutes, prayas, prayasees, upPolicy, upPolicyBonus } from '../data/team'
 import { ipStats } from '../data/site'
 import { useSeo } from '../lib/useSeo'
 
@@ -65,6 +65,25 @@ export default function Funding() {
               <p className="mt-4 text-xs text-ink-mute">Building software? Apply for incubation and use the UP Startup Policy route below.</p>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section id="prayasee" className="container-x section scroll-mt-20">
+        <SectionHeading align="left" eyebrow="Prayasees" title="Founders funded through PRAYAS" sub="Innovators who received DST NIDHI PRAYAS grants through GLBCRI." />
+        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+          {prayasees.map((c) => (
+            <div key={c.id} id={c.id} className="card scroll-mt-24 overflow-hidden">
+              <h3 className="bg-gold-950 px-5 py-4 font-display text-lg font-extrabold text-white">Prayasee {c.year}</h3>
+              <ul className="divide-y divide-ink/5">
+                {c.rows.map((r) => (
+                  <li key={r.id} className="px-5 py-3.5">
+                    <p className="font-semibold">{r.project}</p>
+                    <p className="mt-0.5 flex flex-wrap justify-between gap-x-3 text-xs text-ink-mute"><span>{r.founder}</span><span className="break-all font-mono">{r.id}</span></p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
 
