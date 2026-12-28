@@ -57,7 +57,7 @@ export default function About() {
 
       <section id="team" className="container-x section scroll-mt-20">
         <SectionHeading eyebrow="Team" title="The people you’ll work with" sub="Meet the team behind GLBCRI. Reach out to any of us." />
-        <h3 className="mt-12 text-center text-xs font-bold uppercase tracking-[0.14em] text-gold-700">Leadership</h3>
+        {leadership.length > 0 && <h3 className="mt-12 text-center text-xs font-bold uppercase tracking-[0.14em] text-gold-700">Leadership</h3>}
         <div className="mx-auto mt-5 grid max-w-3xl gap-5 sm:grid-cols-2">
           {leadership.map((m) => (
             <div key={m.name} className="card p-6 text-center">
@@ -75,7 +75,7 @@ export default function About() {
               <h4 className="mt-4 font-bold">{m.name}</h4>
               <p className="text-sm text-gold-700">{m.role}</p>
               <div className="mt-3 flex justify-center gap-2">
-                <Link to={`/contact?topic=${encodeURIComponent(m.topic)}`} className="inline-flex items-center gap-1.5 rounded-full bg-gold-50 px-3 py-1.5 text-xs font-semibold text-gold-800 hover:bg-gold-100">Ask about {m.handles} <Icon name="arrow" className="h-3 w-3" /></Link>
+                {m.handles && <Link to={`/contact?topic=${encodeURIComponent(m.topic || m.handles)}`} className="inline-flex items-center gap-1.5 rounded-full bg-gold-50 px-3 py-1.5 text-xs font-semibold text-gold-800 hover:bg-gold-100">Ask about {m.handles} <Icon name="arrow" className="h-3 w-3" /></Link>}
                 {m.email && <a href={`mailto:${m.email}`} aria-label={`Email ${m.name}`} className="grid h-8 w-8 place-items-center rounded-full bg-ink/[0.04] text-ink-soft hover:text-gold-700"><Icon name="mail" className="h-4 w-4" /></a>}
                 {m.linkedin && <a href={m.linkedin} aria-label={`${m.name} on LinkedIn`} className="grid h-8 w-8 place-items-center rounded-full bg-ink/[0.04] text-ink-soft hover:text-gold-700"><Icon name="linkedin" className="h-4 w-4" /></a>}
               </div>
